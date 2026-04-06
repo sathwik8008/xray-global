@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X.Ray Global — Understand Every Company, Invest with Confidence</title>
+<meta name="description" content="X.Ray Global makes stock analysis simple for normal people. See 25+ global mid-range companies. Free, clear, honest.">
+<meta property="og:title" content="X.Ray Global Intelligence">
+<meta property="og:description" content="Financial X-Ray for 25+ global growing companies. Simple. Clear. For real investors.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--bg:#060810;--bg2:#0d1220;--bg3:#131929;--tx:rgba(255,255,255,.9);--mu:rgba(255,255,255,.38);--bd:rgba(255,255,255,.07);--bd2:rgba(255,255,255,.12);--g:#00e676;--r:#ff4444;--a:#ffb300;--b:#448aff;--p:#ce93d8}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);font-family:'Instrument Sans',sans-serif;color:var(--tx);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:500;height:56px;display:flex;align-items:center;padding:0 20px;background:rgba(6,8,16,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--bd);gap:0}
+.nlogo{font-family:'DM Serif Display',serif;font-size:17px;color:#fff;letter-spacing:-.3px;margin-right:20px;white-space:nowrap;cursor:pointer}
+.nlogo span{color:var(--g)}
+.nlinks{display:flex;align-items:center;gap:2px;flex:1}
+.ni{font-size:12px;font-weight:500;color:var(--mu);padding:6px 11px;border-radius:8px;cursor:pointer;border:1px solid transparent;transition:all .15s;white-space:nowrap}
+.ni:hover{color:var(--tx);background:rgba(255,255,255,.04)}
+.ni.on{color:var(--g);background:rgba(0,230,118,.07);border-color:rgba(0,230,118,.2)}
+.nav-right{display:flex;align-items:center;gap:8px;margin-left:auto}
+.curr-sel{background:var(--bg2);border:1px solid var(--bd2);border-radius:8px;color:var(--tx);font-size:11px;font-weight:600;padding:5px 9px;outline:none;cursor:pointer;font-family:'Instrument Sans',sans-serif}
+.curr-sel:hover{border-color:rgba(0,230,118,.3)}
+.ai-btn-nav{background:rgba(0,230,118,.08);border:1px solid rgba(0,230,118,.25);color:var(--g);border-radius:8px;padding:5px 11px;font-size:11px;font-weight:600;cursor:pointer;font-family:'Instrument Sans',sans-serif;transition:all .15s}
+.ai-btn-nav:hover{background:rgba(0,230,118,.15)}
+/* PAGES */
+.page{display:none;min-height:100vh;padding:70px 24px 40px;max-width:1300px;margin:0 auto}
+.page.on{display:block}
+/* HERO */
+.hero{min-height:calc(100vh - 56px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 20px 40px;position:relative;overflow:hidden;max-width:none}
+.hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(0,230,118,.06) 0%,transparent 65%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(0,230,118,.08);border:1px solid rgba(0,230,118,.25);border-radius:20px;padding:5px 14px;font-size:11px;font-weight:600;color:var(--g);letter-spacing:.5px;margin-bottom:20px}
+.hero-ttl{font-family:'DM Serif Display',serif;font-size:clamp(34px,6vw,70px);color:#fff;line-height:1.1;margin-bottom:16px;max-width:800px}
+.hero-ttl span{color:var(--g)}
+.hero-sub{font-size:clamp(13px,1.8vw,17px);color:var(--mu);line-height:1.65;max-width:540px;margin:0 auto 32px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:40px}
+.hbtn{padding:12px 26px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Instrument Sans',sans-serif;transition:all .2s;border:none}
+.hbtn-p{background:var(--g);color:#060810}
+.hbtn-p:hover{background:#00ff88;transform:translateY(-1px)}
+.hbtn-s{background:transparent;border:1px solid var(--bd2);color:var(--mu)}
+.hbtn-s:hover{border-color:var(--g);color:var(--g)}
+.hero-stats{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;margin-bottom:40px}
+.hstat{text-align:center}
+.hstat-n{font-family:'DM Mono',monospace;font-size:26px;font-weight:500;color:var(--g)}
+.hstat-l{font-size:11px;color:var(--mu);margin-top:3px;letter-spacing:.5px}
+/* MISSION */
+.mission{padding:70px 24px;max-width:1100px;margin:0 auto}
+.sec-badge{display:inline-block;background:rgba(68,138,255,.1);border:1px solid rgba(68,138,255,.25);border-radius:20px;padding:4px 14px;font-size:10px;font-weight:600;color:var(--b);letter-spacing:1px;margin-bottom:14px}
+.sec-ttl{font-family:'DM Serif Display',serif;font-size:clamp(22px,4vw,40px);color:#fff;margin-bottom:16px;line-height:1.2}
+.sec-sub{font-size:14px;color:var(--mu);line-height:1.7;max-width:600px}
+.mission-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:36px}
+.mgcard{background:var(--bg2);border:1px solid var(--bd);border-radius:14px;padding:22px}
+.mgicon{font-size:26px;margin-bottom:10px}
+.mgttl{font-size:13px;font-weight:700;color:#fff;margin-bottom:6px}
+.mgtxt{font-size:12px;color:var(--mu);line-height:1.7}
+/* TICKER */
+.ticker{background:var(--bg2);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:9px 0;overflow:hidden;white-space:nowrap;max-width:none}
+.tick-in{display:inline-flex;animation:ticker 40s linear infinite}
+.tick-in:hover{animation-play-state:paused}
+.tick{display:inline-flex;align-items:center;gap:8px;padding:0 22px;border-right:1px solid var(--bd)}
+.tup{color:var(--g);font-size:11px;font-weight:600}
+.tdn{color:var(--r);font-size:11px;font-weight:600}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+/* FILTER BAR */
+.fbar{display:flex;align-items:center;gap:8px;padding:10px 0;flex-wrap:wrap;border-bottom:1px solid var(--bd);margin-bottom:14px}
+.fbar-l{font-size:10px;font-weight:600;letter-spacing:1px;color:var(--mu);white-space:nowrap}
+.fpill{font-size:11px;font-weight:500;padding:5px 11px;border-radius:20px;border:1px solid var(--bd2);color:var(--mu);cursor:pointer;transition:all .15s;white-space:nowrap}
+.fpill:hover{border-color:var(--g);color:var(--tx)}
+.fpill.on{background:rgba(0,230,118,.09);border-color:var(--g);color:var(--g)}
+.fbar-r{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:11px;color:var(--mu)}
+.fbar-r select{background:var(--bg3);border:1px solid var(--bd);border-radius:6px;color:var(--tx);font-size:11px;padding:4px 8px;outline:none;font-family:'Instrument Sans',sans-serif}
+.srch{background:var(--bg2);border:1px solid var(--bd);border-radius:8px;color:var(--tx);font-size:12px;padding:7px 12px;outline:none;font-family:'Instrument Sans',sans-serif;width:170px}
+.srch:focus{border-color:rgba(0,230,118,.3)}
+/* STATS BAR */
+.sbar{display:flex;gap:18px;margin-bottom:14px;flex-wrap:wrap}
+.sbt{font-size:10px;color:var(--mu);font-weight:600;letter-spacing:.5px}
+.sbn{font-family:'DM Mono',monospace;font-size:13px;font-weight:500}
+.sbn.g{color:var(--g)}.sbn.r{color:var(--r)}.sbn.a{color:var(--a)}
+/* CARDS */
+.cogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:11px}
+.cocard{background:var(--bg2);border:1px solid var(--bd);border-radius:14px;overflow:hidden;cursor:pointer;transition:all .18s}
+.cocard:hover{border-color:rgba(0,230,118,.3);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.coc{padding:13px}
+.cofl{display:flex;align-items:center;margin-bottom:3px}
+.con{font-size:13px;font-weight:600;color:#fff;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cotk{font-size:10px;color:var(--mu);font-family:'DM Mono',monospace}
+.copr{font-family:'DM Mono',monospace;font-size:14px;font-weight:500;color:#fff;margin-top:7px}
+.copc{font-size:10px;font-weight:600;margin-top:2px}
+.xsc{display:flex;align-items:center;justify-content:space-between;margin-top:9px;padding-top:7px;border-top:1px solid var(--bd)}
+.xscn{font-family:'DM Mono',monospace;font-size:16px;font-weight:500}
+.xscl{font-size:8px;color:var(--mu);font-weight:600;letter-spacing:.8px}
+.xscb{font-size:9px;padding:2px 8px;border-radius:4px;font-weight:700;letter-spacing:.5px}
+.xscb.buy{background:rgba(0,230,118,.12);color:var(--g);border:1px solid rgba(0,230,118,.25)}
+.xscb.hold{background:rgba(255,179,0,.1);color:var(--a);border:1px solid rgba(255,179,0,.25)}
+.xscb.avoid{background:rgba(255,68,68,.1);color:var(--r);border:1px solid rgba(255,68,68,.25)}
+.cctag{font-size:9px;padding:2px 7px;border-radius:4px;font-weight:700;letter-spacing:.5px;display:inline-block;margin-top:4px}
+.cctag.gem{background:rgba(206,147,216,.12);color:var(--p);border:1px solid rgba(206,147,216,.25)}
+.cctag.growth{background:rgba(0,230,118,.08);color:var(--g);border:1px solid rgba(0,230,118,.2)}
+.cctag.value{background:rgba(68,138,255,.1);color:var(--b);border:1px solid rgba(68,138,255,.25)}
+/* DETAIL VIEW */
+.detview{display:none}
+.detview.on{display:block}
+.bbar{padding:10px 0;cursor:pointer;margin-bottom:12px}
+.blnk{font-size:13px;color:var(--mu);transition:color .15s}
+.blnk:hover{color:var(--g)}
+.det-head{display:flex;align-items:flex-start;gap:20px;margin-bottom:24px;flex-wrap:wrap}
+.det-flag{font-size:44px}
+.det-info{flex:1;min-width:200px}
+.det-name{font-family:'DM Serif Display',serif;font-size:28px;color:#fff;margin-bottom:3px}
+.det-sub{font-size:13px;color:var(--mu);margin-bottom:8px}
+.det-tags{display:flex;gap:8px;flex-wrap:wrap}
+.dtag{font-size:10px;padding:3px 9px;border-radius:5px;font-weight:600;border:1px solid var(--bd2);color:var(--mu)}
+.det-price-block{text-align:right;min-width:140px}
+.det-price{font-family:'DM Mono',monospace;font-size:28px;font-weight:500;color:#fff}
+.det-chg{font-size:13px;font-weight:600;margin-top:2px}
+.det-score-ring{width:80px;height:80px;position:relative;flex-shrink:0}
+/* XRAY SCORE RING */
+.ring-svg{width:80px;height:80px}
+.ring-num{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.ring-n{font-family:'DM Mono',monospace;font-size:18px;font-weight:500}
+.ring-l{font-size:8px;color:var(--mu);font-weight:600;letter-spacing:.5px;white-space:nowrap}
+/* METRIC BOXES */
+.met-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:20px}
+.mbox{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;cursor:pointer;transition:all .18s;position:relative}
+.mbox:hover{border-color:rgba(0,230,118,.35);transform:translateY(-1px)}
+.mbl{font-size:10px;color:var(--mu);font-weight:600;letter-spacing:.5px;margin-bottom:5px;display:flex;align-items:center;gap:4px}
+.mbv{font-family:'DM Mono',monospace;font-size:15px;font-weight:500;color:#fff}
+.mbq{font-size:10px;color:var(--b);font-weight:600;position:absolute;top:10px;right:10px;opacity:0;transition:opacity .15s}
+.mbox:hover .mbq{opacity:1}
+/* FLAG BLOCKS */
+.fblock{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+.fbl{font-size:10px;font-weight:700;letter-spacing:.8px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.fbg .fbl{color:var(--g)}
+.fbr-block .fbl{color:var(--r)}
+.fchip{border-radius:8px;padding:8px 10px;cursor:pointer;transition:background .15s;margin-bottom:6px;border:1px solid var(--bd)}
+.fchip:last-child{margin-bottom:0}
+.fchip-g{background:rgba(0,230,118,.04)}
+.fchip-r{background:rgba(255,68,68,.04)}
+.fchip:hover{background:rgba(255,255,255,.06)}
+.fchip-t{font-size:12px;font-weight:500;color:var(--tx);display:flex;align-items:center;gap:7px}
+.fchip-arr{font-size:9px;color:var(--mu);transition:transform .2s}
+.fchip.open .fchip-arr{transform:rotate(90deg)}
+.fchip-exp{display:none;font-size:11px;color:var(--mu);line-height:1.65;margin-top:7px;padding-top:7px;border-top:1px solid var(--bd)}
+/* VERDICT */
+.verdict-box{border-radius:14px;padding:18px 20px;margin-top:6px}
+.vrd-buy{background:rgba(0,230,118,.06);border:1px solid rgba(0,230,118,.2)}
+.vrd-hold{background:rgba(255,179,0,.06);border:1px solid rgba(255,179,0,.2)}
+.vrd-avoid{background:rgba(255,68,68,.06);border:1px solid rgba(255,68,68,.2)}
+.vrd-ttl{font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:6px}
+.vrd-buy .vrd-ttl{color:var(--g)}.vrd-hold .vrd-ttl{color:var(--a)}.vrd-avoid .vrd-ttl{color:var(--r)}
+.vrd-txt{font-size:13px;color:var(--tx);line-height:1.65}
+/* CHART */
+.chart-cont{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:14px}
+.chart-ttl{font-size:11px;font-weight:600;color:var(--mu);letter-spacing:.5px;margin-bottom:10px}
+/* AV REFRESH */
+.av-row{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.av-refresh{background:rgba(0,230,118,.08);border:1px solid rgba(0,230,118,.2);color:var(--g);border-radius:8px;padding:6px 14px;font-size:11px;font-weight:600;cursor:pointer;font-family:'Instrument Sans',sans-serif;transition:all .15s}
+.av-refresh:hover{background:rgba(0,230,118,.15)}
+.av-status{font-size:11px;color:var(--mu)}
+/* SIDE PANEL */
+.povl{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:800;display:none;backdrop-filter:blur(3px)}
+.povl.on{display:block}
+.spanel{position:fixed;right:0;top:0;bottom:0;width:min(440px,95vw);background:var(--bg2);border-left:1px solid var(--bd2);z-index:900;transform:translateX(100%);transition:transform .28s cubic-bezier(.4,0,.2,1);overflow-y:auto;padding:24px}
+.spanel.on{transform:translateX(0)}
+.spc{float:right;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.07);border:none;cursor:pointer;color:var(--mu);font-size:12px;display:flex;align-items:center;justify-content:center}
+.spe{font-size:9px;letter-spacing:1.5px;color:var(--g);font-weight:600;margin-bottom:4px}
+.spt{font-family:'DM Serif Display',serif;font-size:21px;color:#fff;margin-bottom:9px}
+.spvr{display:flex;align-items:baseline;gap:8px;margin-bottom:11px}
+.spv{font-family:'DM Mono',monospace;font-size:24px;color:#fff}
+.dvd{height:1px;background:var(--bd);margin:10px 0}
+.sps{font-size:8px;letter-spacing:1.2px;color:var(--mu);font-weight:600;margin-bottom:4px}
+.sptx{font-size:11px;color:rgba(255,255,255,.5);line-height:1.7}
+.spfm{background:rgba(255,255,255,.03);border-radius:7px;padding:8px 11px;font-family:'DM Mono',monospace;font-size:10px;color:rgba(255,255,255,.35);margin-top:8px}
+.spfl{font-size:8px;color:rgba(255,255,255,.2);letter-spacing:1px;margin-bottom:3px;font-weight:600}
+.spgb{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.spgc{background:rgba(0,230,118,.05);border:1px solid rgba(0,230,118,.18);border-radius:8px;padding:8px 10px}
+.sprc{background:rgba(255,68,68,.05);border:1px solid rgba(255,68,68,.18);border-radius:8px;padding:8px 10px}
+.spgl{font-size:8px;font-weight:600;color:var(--g);letter-spacing:.8px;margin-bottom:3px}
+.sprl{font-size:8px;font-weight:600;color:var(--r);letter-spacing:.8px;margin-bottom:3px}
+.spdt{font-size:10px;color:rgba(255,255,255,.5);line-height:1.5}
+.yrb{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.yrl{font-size:8px;color:var(--mu);font-weight:600;width:34px;flex-shrink:0}
+.yrtr{flex:1;height:5px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden}
+.yrfi{height:100%;border-radius:3px}
+.yrn{font-size:9px;font-family:'DM Mono',monospace;color:var(--mu);width:65px;text-align:right}
+.spask{width:100%;margin-top:12px;padding:9px;background:var(--g);border:none;border-radius:8px;font-family:'Instrument Sans',sans-serif;font-size:11px;font-weight:600;color:#001a0a;cursor:pointer}
+/* NEWS */
+.api-key-box{background:var(--bg2);border:1px solid rgba(68,138,255,.2);border-radius:12px;padding:16px 18px;margin-bottom:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.aki-input{background:var(--bg3);border:1px solid var(--bd);border-radius:8px;color:var(--tx);font-size:12px;padding:7px 12px;outline:none;font-family:'Instrument Sans',sans-serif;min-width:200px;flex:1}
+.aki-input:focus{border-color:rgba(68,138,255,.4)}
+.aki-btn{background:var(--b);border:none;color:#fff;border-radius:8px;padding:7px 16px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Instrument Sans',sans-serif;white-space:nowrap}
+.news-filter{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.ncard{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;overflow:hidden;cursor:pointer;transition:all .15s}
+.ncard:hover{border-color:var(--b);transform:translateY(-1px)}
+.ncard-img{width:100%;height:130px;object-fit:cover;background:var(--bg3)}
+.ncard-body{padding:12px}
+.ncard-src{font-size:10px;color:var(--b);font-weight:600;margin-bottom:5px;letter-spacing:.5px}
+.ncard-ttl{font-size:13px;font-weight:600;color:#fff;line-height:1.4;margin-bottom:5px}
+.ncard-d{font-size:11px;color:var(--mu)}
+.empty-state{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--mu);font-size:13px}
+/* HOW IT WORKS */
+.how-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.step-card{background:var(--bg2);border:1px solid var(--bd);border-radius:14px;padding:22px}
+.step-num{font-size:10px;font-weight:700;color:var(--b);letter-spacing:1px;margin-bottom:8px}
+.step-ttl{font-size:15px;font-weight:600;color:#fff;margin-bottom:8px}
+.step-txt{font-size:12px;color:var(--mu);line-height:1.7}
+/* SETTINGS */
+.settings-inner{max-width:680px}
+.ssec{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:18px;margin-bottom:14px}
+.sstit{font-size:12px;font-weight:700;color:#fff;margin-bottom:14px}
+.srow{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px solid var(--bd);gap:12px}
+.srow:first-of-type{border-top:none}
+.srlbl{font-size:12px;color:var(--tx);font-weight:500}
+.srsub{font-size:11px;color:var(--mu);margin-top:2px}
+.tog{width:38px;height:22px;border-radius:11px;background:var(--bg3);border:1px solid var(--bd2);cursor:pointer;position:relative;transition:background .2s;flex-shrink:0}
+.tog::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--mu);transition:all .2s}
+.tog.on{background:rgba(0,230,118,.2);border-color:var(--g)}
+.tog.on::after{left:18px;background:var(--g)}
+/* AI BUBBLE */
+.ai-bubble{position:fixed;bottom:20px;right:20px;z-index:700;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.ai-panel{display:none;width:min(340px,calc(100vw-40px));background:var(--bg2);border:1px solid var(--bd2);border-radius:16px;overflow:hidden;box-shadow:0 16px 48px rgba(0,0,0,.4)}
+.ai-panel.on{display:flex;flex-direction:column}
+.ai-hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--bd);background:var(--bg3)}
+.ai-htit{font-size:13px;font-weight:600;color:#fff}
+.ai-hsub{font-size:10px;color:var(--mu)}
+.ai-cls{background:none;border:none;color:var(--mu);cursor:pointer;font-size:16px}
+.ai-msgs{height:220px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.ai-msg{max-width:85%;padding:9px 12px;border-radius:10px;font-size:12px;line-height:1.6}
+.ai-msg.bot{background:var(--bg3);color:var(--tx);align-self:flex-start;border-radius:10px 10px 10px 2px}
+.ai-msg.usr{background:rgba(0,230,118,.12);color:var(--g);align-self:flex-end;border-radius:10px 10px 2px 10px}
+.ai-sugs{display:flex;gap:6px;padding:6px 12px;flex-wrap:wrap;border-top:1px solid var(--bd)}
+.ai-sug{font-size:10px;padding:4px 10px;border-radius:12px;background:var(--bg3);border:1px solid var(--bd);color:var(--mu);cursor:pointer;white-space:nowrap}
+.ai-sug:hover{border-color:var(--g);color:var(--g)}
+.ai-inp-row{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--bd)}
+.ai-inp{flex:1;background:var(--bg3);border:1px solid var(--bd);border-radius:8px;color:var(--tx);font-size:12px;padding:7px 10px;outline:none;font-family:'Instrument Sans',sans-serif}
+.ai-inp:focus{border-color:rgba(0,230,118,.3)}
+.ai-send{background:var(--g);border:none;color:#060810;border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ai-notif{position:absolute;top:-4px;right:-4px;background:var(--r);color:#fff;border-radius:50%;width:16px;height:16px;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center}
+/* FOOTER */
+.footer{padding:32px 24px;border-top:1px solid var(--bd);text-align:center;max-width:1300px;margin:0 auto}
+.footer-dis{font-size:11px;color:var(--mu);line-height:1.7;max-width:700px;margin:0 auto}
+/* RESPONSIVE */
+@media(max-width:640px){
+  .nlinks{display:none}
+  .nav-right .ai-btn-nav{display:none}
+  .met-grid{grid-template-columns:repeat(2,1fr)}
+  .cogrid{grid-template-columns:repeat(2,1fr)}
+  .hero-ttl{font-size:30px}
+  .det-price{font-size:22px}
+  .ai-bubble{bottom:12px;right:12px}
+}
+@media(max-width:420px){
+  .cogrid{grid-template-columns:1fr}
+  .page{padding:68px 14px 30px}
+}
+
+/* ── V3 DETAIL VIEW CSS ─────────────────────────────────────────────────── */
+.dtop{background:var(--bg2);border-bottom:1px solid var(--bd);padding:14px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dtlogo{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;border:1px solid var(--bd);background:var(--bg3);flex-shrink:0;overflow:hidden}
+.dtnm{font-family:'DM Serif Display',serif;font-size:18px;color:#fff}
+.dtsub{font-size:11px;color:var(--mu);margin-top:2px}
+.dtprc{font-family:'DM Mono',monospace;font-size:20px;color:#fff}
+.dtchg{font-size:11px;font-weight:600;margin-top:2px}
+.dtcirc{width:60px;height:60px;border-radius:50%;border:2px solid var(--g);display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,230,118,.05);flex-shrink:0}
+.dtcn{font-family:'DM Mono',monospace;font-size:20px;color:var(--g);line-height:1}
+.dtcl{font-size:8px;color:var(--mu);letter-spacing:1px;margin-top:1px}
+/* PERIOD BAR */
+.period-bar{background:var(--bg2);border-bottom:1px solid var(--bd);padding:9px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.period-lbl{font-size:10px;color:var(--mu);letter-spacing:1.2px;font-weight:600}
+.ptybtns{display:flex;gap:3px}
+.ptybtn{font-size:11px;padding:5px 12px;border-radius:7px;cursor:pointer;border:1px solid var(--bd);color:var(--mu);font-weight:500;font-family:'Instrument Sans',sans-serif;background:transparent;transition:all .15s}
+.ptybtn:hover{border-color:var(--b);color:var(--b)}
+.ptybtn.on{background:rgba(68,138,255,.1);border-color:var(--b);color:var(--b)}
+.pbtns{display:flex;gap:3px}
+.pbtn2{font-size:11px;padding:5px 12px;border-radius:7px;cursor:pointer;border:1px solid var(--bd);color:var(--mu);font-weight:500;font-family:'Instrument Sans',sans-serif;background:transparent;transition:all .15s}
+.pbtn2:hover{border-color:var(--g);color:var(--g)}
+.pbtn2.on{background:rgba(0,230,118,.1);border-color:var(--g);color:var(--g)}
+.period-type-lbl{font-size:10px;color:var(--mu);letter-spacing:1.2px;font-weight:600;margin-left:12px}
+.period-indicator{margin-left:auto;font-size:11px;color:var(--g);font-family:'DM Mono',monospace;font-weight:500}
+/* QUARTERS GRID */
+.xlayout{background:var(--bg);border-bottom:1px solid var(--bd)}
+.quarters{display:grid;grid-template-columns:1fr 280px 1fr;grid-template-rows:auto auto}
+.q{padding:14px;display:flex;flex-direction:column;gap:8px;border:1px solid var(--bd)}
+.q:nth-child(1){border-top:none;border-left:none}
+.q:nth-child(2){border-top:none;border-right:none}
+.q:nth-child(3){border-bottom:none;border-left:none}
+.q:nth-child(4){border-bottom:none;border-right:none}
+.qcent{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 10px;gap:10px;border-left:1px solid var(--bd);border-right:1px solid var(--bd)}
+.qt{font-size:8px;letter-spacing:1.5px;color:var(--mu);font-weight:600;margin-bottom:3px;display:flex;align-items:center;gap:5px}
+.qdot{width:4px;height:4px;border-radius:50%;background:var(--g)}
+/* METRIC BOXES (override) */
+.mbox{background:var(--bg3);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;cursor:pointer;transition:all .18s;position:relative;margin:0}
+.mbox:hover{border-color:var(--g);background:rgba(0,230,118,.05);transform:translateX(2px)}
+.mbt{display:flex;align-items:center;justify-content:space-between;margin-bottom:3px}
+.mbl{font-size:8px;letter-spacing:1px;color:var(--mu);font-weight:600}
+.mbadge{font-size:8px;font-weight:700;padding:2px 6px;border-radius:10px}
+.mbg{background:rgba(0,230,118,.12);color:var(--g)}
+.mba{background:rgba(255,179,0,.12);color:var(--a)}
+.mbr{background:rgba(255,68,68,.12);color:var(--r)}
+.mbb{background:rgba(68,138,255,.12);color:var(--b)}
+.mbv{font-family:'DM Mono',monospace;font-size:15px;color:#fff;font-weight:500}
+.mbs{font-size:9px;color:var(--mu);margin-top:2px}
+.chg-up{font-size:9px;color:var(--g);font-weight:600}
+.chg-dn{font-size:9px;color:var(--r);font-weight:600}
+/* CENTER PANEL */
+.cent{background:var(--bg3);border:1.5px solid rgba(0,230,118,.35);border-radius:14px;padding:12px 18px;text-align:center;width:100%}
+.clogo{display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+.cnm{font-family:'DM Serif Display',serif;font-size:15px;color:#fff;line-height:1.2}
+.csc{font-family:'DM Mono',monospace;font-size:26px;color:var(--g);line-height:1.1;margin-top:2px}
+.cscl{font-size:7px;color:var(--mu);letter-spacing:1px}
+.cperiod{font-size:9px;color:var(--a);margin-top:3px;font-weight:500}
+/* MINI STOCK CHART */
+.schbox{width:100%;background:var(--bg3);border:1px solid var(--bd);border-radius:10px;padding:9px}
+.schh{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.schl{font-size:8px;letter-spacing:1px;color:var(--mu);font-weight:600}
+.schp{font-family:'DM Mono',monospace;font-size:11px;color:var(--g)}
+.scht-row{display:flex;gap:2px;margin-bottom:5px}
+.scht{font-size:8px;padding:2px 7px;border-radius:4px;cursor:pointer;color:var(--mu);border:1px solid transparent;font-weight:600}
+.scht.on{background:rgba(0,230,118,.1);color:var(--g);border-color:rgba(0,230,118,.25)}
+.schc{position:relative;height:90px;width:100%}
+/* ABOUT */
+.astrip{background:var(--bg2);border-bottom:1px solid var(--bd);padding:12px 20px}
+.as-lbl{font-size:8px;letter-spacing:1.2px;color:var(--mu);font-weight:600;margin-bottom:4px}
+.ast{font-size:12px;color:rgba(255,255,255,.5);line-height:1.65}
+/* DEBT SECTION */
+.debt-section{background:var(--bg2);border-bottom:1px solid var(--bd);padding:14px 20px}
+.ds-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.ds-title{font-size:10px;letter-spacing:1.5px;color:var(--mu);font-weight:600}
+.debt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.dcard{background:var(--bg3);border:1px solid var(--bd);border-radius:10px;padding:11px 13px}
+.dc-lbl{font-size:9px;color:var(--mu);letter-spacing:.8px;font-weight:600;margin-bottom:5px}
+.dc-val{font-family:'DM Mono',monospace;font-size:17px;font-weight:500;color:#fff;margin-bottom:3px}
+.dc-badge{font-size:9px;font-weight:700;padding:2px 8px;border-radius:10px;display:inline-block}
+.dc-sub{font-size:10px;color:var(--mu);margin-top:3px}
+.debt-bar-wrap{background:var(--bg3);border:1px solid var(--bd);border-radius:10px;padding:11px 13px;margin-bottom:10px}
+.dbw-title{font-size:9px;color:var(--mu);letter-spacing:.8px;font-weight:600;margin-bottom:9px}
+.dbar-row{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.dbar-lbl{font-size:11px;color:rgba(255,255,255,.5);width:110px;flex-shrink:0}
+.dbar-track{flex:1;height:7px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden}
+.dbar-fill{height:100%;border-radius:4px;transition:width .6s ease}
+.dbar-val{font-family:'DM Mono',monospace;font-size:11px;color:var(--mu);width:90px;text-align:right;flex-shrink:0}
+.debt-health{display:flex;align-items:center;gap:10px;background:rgba(0,230,118,.04);border:1px solid rgba(0,230,118,.15);border-radius:10px;padding:11px 13px}
+.dh-title{font-size:12px;font-weight:600;color:#fff;margin-bottom:2px}
+.dh-txt{font-size:11px;color:rgba(255,255,255,.5);line-height:1.5}
+/* BOTTOM */
+.dbot{padding:16px 20px}
+.seclbl{font-size:9px;letter-spacing:1.5px;color:var(--mu);font-weight:600;margin-bottom:12px}
+/* HIST CHARTS */
+.hist-tabs-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px}
+.hist-tabs{display:flex;gap:3px}
+.htab{font-size:10px;padding:4px 10px;border-radius:7px;cursor:pointer;border:1px solid var(--bd);color:var(--mu);font-weight:500;background:transparent;font-family:'Instrument Sans',sans-serif}
+.htab:hover{border-color:var(--g);color:var(--g)}
+.htab.on{background:rgba(0,230,118,.1);border-color:var(--g);color:var(--g)}
+.hrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.hcard{background:var(--bg3);border:1px solid var(--bd);border-radius:10px;padding:12px}
+.hct{font-size:9px;color:var(--mu);font-weight:600;letter-spacing:.8px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center}
+.hcc{position:relative;height:80px;width:100%}
+/* COMPARISON TABLE */
+.comp-table{width:100%;border-collapse:collapse;margin-bottom:16px}
+.comp-table th{font-size:9px;letter-spacing:.8px;color:var(--mu);font-weight:600;padding:7px 9px;text-align:left;border-bottom:1px solid var(--bd)}
+.comp-table td{padding:7px 9px;font-size:12px;border-bottom:1px solid var(--bd)}
+.comp-table tr:last-child td{border-bottom:none}
+.comp-table tr:hover td{background:rgba(255,255,255,.02)}
+.td-lbl{color:rgba(255,255,255,.5)}
+.td-val{font-family:'DM Mono',monospace;color:#fff}
+.td-up{font-family:'DM Mono',monospace;color:var(--g)}
+.td-dn{font-family:'DM Mono',monospace;color:var(--r)}
+.td-neu{font-family:'DM Mono',monospace;color:var(--mu)}
+.period-tag{font-size:9px;font-weight:600;padding:2px 7px;border-radius:8px}
+.ptg{background:rgba(0,230,118,.12);color:var(--g)}
+.ptb{background:rgba(68,138,255,.12);color:var(--b)}
+/* FLAGS + VERDICT */
+.fgrid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.vcard{background:rgba(0,230,118,.04);border:1px solid rgba(0,230,118,.15);border-radius:10px;padding:13px;margin-bottom:13px}
+.vcl{font-size:9px;color:var(--g);font-weight:600;letter-spacing:1.2px;margin-bottom:5px}
+.vct{font-size:12px;color:rgba(255,255,255,.6);line-height:1.7}
+.cbox{background:rgba(255,179,0,.06);border:1px solid rgba(255,179,0,.2);border-radius:10px;padding:12px;margin-bottom:13px}
+.cbl{font-size:9px;color:var(--a);font-weight:600;letter-spacing:.8px;margin-bottom:5px}
+.cbt{font-size:12px;color:rgba(255,255,255,.55);line-height:1.65}
+/* SCORECARD */
+.pgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:13px}
+.pg{background:var(--bg3);border-radius:8px;padding:9px 6px;text-align:center}
+.pgl{font-size:7px;color:var(--mu);letter-spacing:.8px;margin-bottom:3px;font-weight:600}
+.pgv{font-family:'DM Mono',monospace;font-size:12px;font-weight:500}
+.pvg{color:var(--g)}.pva{color:var(--a)}.pvr{color:var(--r)}
+/* SCORECARD BARS */
+.sc-bar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+/* AV ROW override */
+.av-row{display:flex;align-items:center;gap:8px;margin-top:6px}
+/* RESPONSIVE */
+@media(max-width:700px){
+  .quarters{grid-template-columns:1fr 1fr}
+  .qcent{grid-column:1/3;grid-row:3}
+  .debt-grid{grid-template-columns:repeat(2,1fr)}
+  .hrow{grid-template-columns:1fr}
+  .fgrid2{grid-template-columns:1fr}
+  .pgrid{grid-template-columns:repeat(3,1fr)}
+  .sc-bar-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:480px){
+  .quarters{grid-template-columns:1fr}
+  .qcent{grid-column:1;grid-row:auto}
+  .debt-grid{grid-template-columns:1fr 1fr}
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nlogo" onclick="showPage('home')">X.<span>Ray</span></div>
+  <div class="nlinks">
+    <div class="ni on" id="ni-home" onclick="showPage('home')">Home</div>
+    <div class="ni" id="ni-analyse" onclick="showPage('analyse')">Companies</div>
+    <div class="ni" id="ni-news" onclick="showPage('news')">News</div>
+    <div class="ni" id="ni-how" onclick="showPage('how')">How It Works</div>
+    <div class="ni" id="ni-settings" onclick="showPage('settings')">Settings</div>
+  </div>
+  <div class="nav-right">
+    <select class="curr-sel" id="currSel" onchange="setCurrency(this.value)">
+      <option value="USD">$ USD</option>
+      <option value="EUR">€ EUR</option>
+      <option value="GBP">£ GBP</option>
+      <option value="INR">₹ INR</option>
+      <option value="JPY">¥ JPY</option>
+    </select>
+    <button class="ai-btn-nav" onclick="toggleAI()">🤖 AI</button>
+  </div>
+</nav>
+
+<!-- PAGE: HOME -->
+<div class="page on" id="page-home" style="padding:0;max-width:none">
+  <div class="hero">
+    <div class="hero-badge">25+ GLOBAL COMPANIES · FREE · NO ADS</div>
+    <h1 class="hero-ttl">Understand Companies.<br><span>Invest with Confidence.</span></h1>
+    <p class="hero-sub">X.Ray Global gives normal people the same financial clarity as professional analysts. No jargon, no manipulation — just honest numbers.</p>
+    <div class="hero-btns">
+      <button class="hbtn hbtn-p" onclick="showPage('analyse')">Explore Companies →</button>
+      <button class="hbtn hbtn-s" onclick="showPage('how')">How It Works</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-n">25+</div><div class="hstat-l">COMPANIES</div></div>
+      <div class="hstat"><div class="hstat-n">5</div><div class="hstat-l">REGIONS</div></div>
+      <div class="hstat"><div class="hstat-n">5</div><div class="hstat-l">CURRENCIES</div></div>
+      <div class="hstat"><div class="hstat-n">100%</div><div class="hstat-l">FREE</div></div>
+    </div>
+  </div>
+  <div class="ticker"><div class="tick-in" id="tickerIn"></div></div>
+  <div class="footer">
+    <p class="footer-dis">X.Ray Global is for educational purposes only. Nothing here is financial advice. Always do your own research and consult a qualified financial advisor before investing. Past performance does not guarantee future results. Data sourced from public financial filings and Alpha Vantage API.</p>
+  </div>
+</div>
+
+<!-- PAGE: ANALYSE -->
+<div class="page" id="page-analyse">
+  <div class="fbar">
+    <span class="fbar-l">REGION:</span>
+    <span class="fpill on" data-reg="All" onclick="filterRegion(this)">All</span>
+    <span class="fpill" data-reg="USA" onclick="filterRegion(this)">USA</span>
+    <span class="fpill" data-reg="Europe" onclick="filterRegion(this)">Europe</span>
+    <span class="fpill" data-reg="India" onclick="filterRegion(this)">India</span>
+    <span class="fpill" data-reg="Asia" onclick="filterRegion(this)">Asia</span>
+    <span class="fpill" data-reg="LatAm" onclick="filterRegion(this)">LatAm</span>
+    <div class="fbar-r">
+      <input class="srch" id="srch" placeholder="Search companies…" oninput="renderCards()">
+      <span>Sort:</span>
+      <select id="sortSel" onchange="renderCards()">
+        <option value="score">X-Ray Score</option>
+        <option value="name">Name</option>
+        <option value="pe">P/E Ratio</option>
+        <option value="rev">Revenue Growth</option>
+      </select>
+    </div>
+  </div>
+  <div class="sbar">
+    <div><div class="sbt">TOTAL</div><div class="sbn" id="st-t">–</div></div>
+    <div><div class="sbt">BUY SIGNALS</div><div class="sbn g" id="st-b">–</div></div>
+    <div><div class="sbt">HOLD</div><div class="sbn a" id="st-h">–</div></div>
+    <div><div class="sbt">AVOID</div><div class="sbn r" id="st-a">–</div></div>
+    <div><div class="sbt">HIDDEN GEMS</div><div class="sbn" style="color:var(--p)" id="st-g">–</div></div>
+  </div>
+  <div id="listView"><div class="cogrid" id="coGrid"></div></div>
+  <div class="detview" id="detView">
+    <div class="bbar" onclick="goBack()"><div class="blnk">← Back to all companies</div></div>
+    <div id="detCont"></div>
+  </div>
+</div>
+
+<!-- PAGE: NEWS -->
+<div class="page" id="page-news">
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:18px">
+    <div>
+      <h2 style="font-family:'DM Serif Display',serif;font-size:24px;color:#fff;margin-bottom:4px">Company News</h2>
+      <p style="font-size:12px;color:var(--mu)">Live news · auto-refreshes daily · powered by Alpha Vantage</p>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span id="newsTs" style="font-size:11px;color:var(--mu)"></span>
+      <button class="aki-btn" onclick="loadNews(true)" style="background:var(--bg3);border:1px solid var(--bd);color:var(--mu)">Refresh</button>
+    </div>
+  </div>
+  <div id="newsKeyWarn" style="display:none;background:rgba(68,138,255,.07);border:1px solid rgba(68,138,255,.2);border-radius:10px;padding:14px 16px;margin-bottom:16px;font-size:12px;color:var(--mu)">
+    Add your <strong style="color:#fff">Alpha Vantage API key</strong> in
+    <span onclick="showPage('settings')" style="color:var(--b);cursor:pointer;text-decoration:underline">Settings</span>
+    to enable live news. Free key at <a href="https://www.alphavantage.co/support/#api-key" target="_blank" style="color:var(--b)">alphavantage.co</a>.
+  </div>
+  <div class="news-filter" id="newsFilter">
+    <span class="fpill on" data-co="All" onclick="filterNewsActive(this)">All Companies</span>
+  </div>
+  <div id="newsGrid" class="news-grid"><div class="empty-state">Loading news…</div></div>
+</div>
+
+<!-- PAGE: HOW IT WORKS -->
+<div class="page" id="page-how">
+  <div style="max-width:900px;margin:0 auto">
+    <div class="sec-badge">THE X.RAY METHOD</div>
+    <h2 class="sec-ttl" style="margin-bottom:12px">How We Score Companies</h2>
+    <p style="font-size:13px;color:var(--mu);margin-bottom:36px;max-width:600px;line-height:1.7">The X.Ray score is a 0–100 number combining 6 fundamental factors. 80+ = excellent. 65–79 = good. Below 65 = caution.</p>
+    <div class="how-grid">
+      <div class="step-card"><div class="step-num">01 · BUSINESS</div><div class="step-ttl">Business Quality</div><div class="step-txt">Is this a great business? We check moat (competitive advantage), brand strength, pricing power, and customer loyalty. Does the company have something special competitors can't easily copy?</div></div>
+      <div class="step-card"><div class="step-num">02 · GROWTH</div><div class="step-ttl">Revenue & Profit Growth</div><div class="step-txt">Is the company actually growing? We check revenue growth rate, profit growth, and whether the trend is accelerating or slowing. Consistent 20%+ revenue growth is a strong signal.</div></div>
+      <div class="step-card"><div class="step-num">03 · STRENGTH</div><div class="step-ttl">Financial Health</div><div class="step-txt">Can the company survive tough times? Low debt, strong cash flow, and high return on equity mean the business funds itself without needing constant outside funding.</div></div>
+      <div class="step-card"><div class="step-num">04 · VALUATION</div><div class="step-ttl">Is the Price Fair?</div><div class="step-txt">Are you overpaying? We compare P/E ratio, price-to-sales, and EV/EBITDA to sector peers. A great company at too high a price can still be a bad investment.</div></div>
+      <div class="step-card"><div class="step-num">05 · RISK</div><div class="step-ttl">Downside Risks</div><div class="step-txt">What could go wrong? We flag sector risks, competition threats, regulatory exposure, and management issues. Every investment carries risk — we make those risks visible.</div></div>
+      <div class="step-card"><div class="step-num">06 · MANAGEMENT</div><div class="step-ttl">Founders & Leadership</div><div class="step-txt">Do leaders have skin in the game? Founder-led companies with high insider ownership and consistent capital allocation track records score higher in our model.</div></div>
+    </div>
+    <div style="margin-top:44px;background:var(--bg2);border:1px solid rgba(206,147,216,.25);border-radius:14px;padding:26px;text-align:center">
+      <h3 style="font-family:'DM Serif Display',serif;font-size:20px;color:#fff;margin-bottom:8px">The Hidden Gem Rule</h3>
+      <p style="font-size:13px;color:var(--mu);max-width:520px;margin:0 auto;line-height:1.7">Companies marked <span style="color:var(--p);font-weight:600">HIDDEN GEM</span> show exceptional fundamentals but remain under-the-radar. These are mid-size companies with real cash flow, proven products, and growth momentum — before everyone else finds them.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE: SETTINGS -->
+<div class="page" id="page-settings">
+  <div class="settings-inner">
+    <div style="margin-bottom:22px"><h2 style="font-family:'DM Serif Display',serif;font-size:24px;color:#fff;margin-bottom:4px">Settings</h2><p style="font-size:12px;color:var(--mu)">Customise your X.Ray experience</p></div>
+    <div class="ssec">
+      <div class="sstit">Currency & Display</div>
+      <div class="srow"><div><div class="srlbl">Default currency</div><div class="srsub">Prices shown across the app</div></div><select id="currSet" onchange="setCurrency(this.value);document.getElementById('currSel').value=this.value" style="background:var(--bg3);border:1px solid var(--bd);border-radius:6px;color:var(--tx);font-size:12px;padding:5px 9px;outline:none"><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="INR">₹ INR</option><option value="JPY">¥ JPY</option></select></div>
+    </div>
+    <div class="ssec">
+      <div class="sstit">Alpha Vantage (Live Stock Prices)</div>
+      <div class="srow"><div><div class="srlbl">API Key</div><div class="srsub">Free 25 req/day at <a href="https://www.alphavantage.co/support/#api-key" target="_blank" style="color:var(--b)">alphavantage.co</a></div></div></div>
+      <input id="avKeyInp" type="password" placeholder="Paste Alpha Vantage key…" oninput="localStorage.setItem('xray_av_key',this.value)" style="width:100%;background:var(--bg3);border:1px solid var(--bd);border-radius:8px;color:var(--tx);font-size:12px;padding:8px 12px;outline:none;font-family:'Instrument Sans',sans-serif;margin:8px 0">
+      <div style="display:flex;gap:8px;align-items:center">
+        <button onclick="testAVKey()" style="background:rgba(68,138,255,.1);border:1px solid rgba(68,138,255,.3);color:var(--b);border-radius:8px;padding:7px 14px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Instrument Sans',sans-serif">Test Key</button>
+        <div id="av-test-status" style="font-size:11px;color:var(--mu)">Click Test to verify…</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SIDE PANEL -->
+<div class="povl" id="povl" onclick="closePanel()"></div>
+<div class="spanel" id="spanel">
+  
+  <div id="spcont"></div>
+</div>
+
+<!-- AI BUBBLE -->
+<div class="ai-bubble">
+  <div class="ai-panel" id="aiPanel">
+    <div class="ai-hdr">
+      <div><div class="ai-htit">X.Ray AI Assistant</div><div class="ai-hsub">Ask about any company or metric</div></div>
+      <button class="ai-cls" onclick="toggleAI()">✕</button>
+    </div>
+    <div class="ai-msgs" id="aiMsgs"><div class="ai-msg bot">👋 Hi! I'm your X.Ray AI. Ask me about any company, financial term, or what a metric means. I explain in plain English!</div></div>
+    <div class="ai-sugs" id="aiSugs">
+      <div class="ai-sug" onclick="askAI(this.textContent)">What is P/E ratio?</div>
+      <div class="ai-sug" onclick="askAI(this.textContent)">Best hidden gems?</div>
+      <div class="ai-sug" onclick="askAI(this.textContent)">What is good revenue growth?</div>
+      <div class="ai-sug" onclick="askAI(this.textContent)">How is X-Ray score calculated?</div>
+    </div>
+    <div class="ai-inp-row">
+      <input class="ai-inp" id="aiInp" placeholder="Ask anything…" onkeydown="if(event.key==='Enter')sendAI()">
+      <button class="ai-send" onclick="sendAI()">↑</button>
+    </div>
+  </div>
+  <div style="position:relative">
+    <button onclick="toggleAI()" style="width:52px;height:52px;border-radius:50%;background:var(--g);border:none;cursor:pointer;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,230,118,.35)">🤖</button>
+  </div>
+</div>
+<script>
+// ─── CURRENCY ──────────────────────────────────────────────────────────────
+const CURRENCIES={
+  USD:{sym:'$',rate:1,label:'USD'},
+  EUR:{sym:'€',rate:0.92,label:'EUR'},
+  GBP:{sym:'£',rate:0.79,label:'GBP'},
+  INR:{sym:'₹',rate:83.5,label:'INR'},
+  JPY:{sym:'¥',rate:149.5,label:'JPY'}
+};
+let CUR='USD';
+function setCurrency(c){
+  CUR=c;
+  localStorage.setItem('xray_currency',c);
+  document.getElementById('currSel').value=c;
+  const cs=document.getElementById('currSet');
+  if(cs)cs.value=c;
+  renderCards();
+  buildTickerHTML();
+}
+function fx(usd){
+  const r=CURRENCIES[CUR]||CURRENCIES.USD;
+  const v=usd*r.rate;
+  const s=r.sym;
+  if(r.label==='JPY'||r.label==='INR'){
+    if(v>=10000000)return s+(v/10000000).toFixed(2)+(r.label==='INR'?'Cr':'M');
+    if(v>=100000)return s+(v/100000).toFixed(1)+(r.label==='INR'?'L':'K');
+    return s+Math.round(v).toLocaleString();
+  }
+  if(v>=1e12)return s+(v/1e12).toFixed(2)+'T';
+  if(v>=1e9)return s+(v/1e9).toFixed(2)+'B';
+  if(v>=1e6)return s+(v/1e6).toFixed(2)+'M';
+  if(v>=1e3)return s+(v/1e3).toFixed(1)+'K';
+  return s+v.toFixed(2);
+}
+function fxPrice(usd){
+  const r=CURRENCIES[CUR]||CURRENCIES.USD;
+  const v=usd*r.rate;
+  const s=r.sym;
+  if(v>=10000)return s+Math.round(v).toLocaleString();
+  return s+v.toFixed(2);
+}
+
+// ─── COMPANY DATABASE ────────────────────────────────────────────────────────
+// All prices in USD. Revenue/EBITDA in USD millions.
+const COS=[
+// ══ USA ══════════════════════════════════════════════════════════════════════
+{id:'CRWD',n:'CrowdStrike',e:'crowdstrike.com',tk:'CRWD',reg:'USA',sec:'Cybersecurity',tag:'growth',
+ pr:300,chg:1.2,mc:72000,
+ _y:{rev:[1451,2241,3055,3795],ni:[-183,null,90,583],eps:[-0.79,0.36,0.40,2.31],pe:130,roe:18,de:0.9,fcf:620,gm:75,rg:36,cfo:1120},
+ _q:{rev:[940,968,1004,1030],ni:[145,149,154,135],eps:[0.56,0.58,0.60,0.52]},
+ gf:['Revenue grew 36% YoY','First profitable year FY2024','$620M free cash flow','75% gross margin','Leader in next-gen cybersecurity'],
+ gfe:["CrowdStrike's revenue jumped from $2.2B to $3.1B in one year — that's 36% growth, which is exceptional for a company this size. Consistent growth means more customers trust their product.",
+      "After years of investing in growth, CrowdStrike finally turned profitable in FY2024. This means the business now makes more money than it spends — a critical milestone for tech companies.",
+      "$620 million in free cash flow means CrowdStrike generates real cash after paying all expenses. This cash can fund expansion, pay down debt, or buy back shares — all good for investors.",
+      "For every dollar of revenue, CrowdStrike keeps 75 cents after paying for its product. High gross margins mean the business is very efficient and has pricing power.",
+      "CrowdStrike's Falcon platform is the #1 choice for enterprise cybersecurity. Market leadership means customers are unlikely to switch, creating a reliable and growing revenue base."],
+ rf:['High valuation P/E 130x','Incident risk after July 2024 outage','Competition from Microsoft','Customer concentration risk'],
+ rfe:["At 130x earnings, investors are paying a premium expecting future growth. If growth slows even slightly, the stock price could drop sharply — high valuations are unforgiving.",
+      "The 2024 IT outage that affected millions of computers worldwide damaged CrowdStrike's reputation. While they recovered, it showed that even the best technology companies can have major failures.",
+      "Microsoft is bundling security features into Windows and Office at very low cost. This creates pricing pressure for CrowdStrike, especially with smaller businesses who might choose the 'good enough' option.",
+      "A large portion of revenue comes from big enterprise clients. If a few major customers switch providers or cut IT budgets, it can significantly impact CrowdStrike's revenue."],
+ xsc:83,verdict:'buy',
+ vrd:"CrowdStrike is a market-leading cybersecurity company with exceptional growth and strong free cash flow. The high valuation requires continued execution but the fundamentals are solid. A strong buy for investors willing to pay a growth premium.",
+ avTk:'CRWD'},
+
+{id:'DDOG',n:'Datadog',e:'datadoghq.com',tk:'DDOG',reg:'USA',sec:'Cloud Monitoring',tag:'growth',
+ pr:125,chg:0.8,mc:40000,
+ _y:{rev:[1029,1675,2128,2684],ni:[-190,-51,48,183],eps:[-0.58,-0.15,0.15,0.56],pe:90,roe:12,de:0.4,fcf:640,gm:80,rg:26,cfo:720},
+ _q:{rev:[660,680,690,654],ni:[44,46,48,45],eps:[0.13,0.14,0.14,0.13]},
+ gf:['80% gross margin','$640M free cash flow','Profitability achieved FY2023','Multi-product expansion','Net revenue retention 110%+'],
+ gfe:["80% gross margins mean Datadog keeps 80 cents of every dollar in revenue — extremely high efficiency. This gives them lots of money to invest in new products and sales without hurting profitability.",
+      "$640M free cash flow means the company generates substantial real cash — more than it needs to run the business. This is the truest measure of a company's financial health.",
+      "Datadog turned profitable in 2023 after years of investing in growth. Reaching profitability while still growing revenue at 26% shows the business model is maturing and getting more efficient.",
+      "Datadog started with log monitoring but expanded into security, APM, and AI observability. Multiple products mean more revenue per customer and less risk if one area slows.",
+      "Net revenue retention above 110% means existing customers spend more with Datadog each year than the year before. This 'land and expand' model is extremely powerful for sustainable growth."],
+ rf:['Competition from Splunk/New Relic','Cloud spending slowdown risk','Expensive at 90x P/E','AI observability not yet proven revenue'],
+ rfe:["Splunk, New Relic, Grafana, and even cloud providers offer competing monitoring tools. Datadog must continuously innovate to justify its premium pricing against cheaper alternatives.",
+      "Datadog's revenue grows when cloud spending grows. In economic downturns, companies cut cloud budgets first, which directly impacts Datadog. The business is sensitive to tech spending cycles.",
+      "At 90x earnings, you're paying a significant premium. This assumes very strong growth for many years. Any miss on expectations — even a small one — can cause 20-30% stock declines.",
+      "Datadog is positioning AI monitoring as the next growth driver, but it's early. Revenue from AI infrastructure monitoring is not yet large enough to be a clear growth catalyst."],
+ xsc:79,verdict:'buy',
+ vrd:"Datadog is a best-in-class cloud monitoring platform with sticky customers and high margins. Growing competition and a high valuation are risks, but the business quality justifies a buy for long-term investors.",
+ avTk:'DDOG'},
+
+{id:'TOST',n:'Toast',e:'toasttab.com',tk:'TOST',reg:'USA',sec:'Restaurant Tech',tag:'gem',
+ pr:28,chg:-0.5,mc:15000,
+ _y:{rev:[2726,3613,4337,4959],ni:[-275,-246,-246,-107],eps:[-0.50,-0.43,-0.42,-0.18],pe:null,roe:-15,de:1.1,fcf:131,gm:22,rg:19,cfo:170},
+ _q:{rev:[1219,1240,1250,1250],ni:[-27,-25,-28,-27],eps:[-0.04,-0.04,-0.04,-0.04]},
+ gf:['19% revenue growth','$131M free cash flow turning positive','125k+ restaurant locations','Payments + software bundled moat','Near-term profitability path'],
+ gfe:["Toast grew revenue by 19% while serving over 125,000 restaurant locations. In a competitive market with high churn, growing this quickly means Toast is clearly the preferred choice for restaurants upgrading their tech stack.",
+      "Toast is finally generating positive free cash flow after years of losses. This inflection point — from burning cash to generating cash — is often when investors see the biggest returns as the market re-rates the company.",
+      "With 125,000+ restaurant locations, Toast has deep penetration in US restaurants. Each new location adds recurring software revenue plus payment processing fees — a compounding effect.",
+      "Restaurants that use Toast for POS also use it for payments, payroll, marketing, and analytics. This bundling makes it very hard for competitors to take over a single part — customers tend to keep the full suite.",
+      "Toast's path to profitability is becoming visible. As fixed costs spread over a larger customer base, profit margins will naturally improve — this is the classic software scaling story."],
+ rf:['Still operating at net loss','Low 22% gross margin for software','Restaurant industry high failure rate','Square and other competitors gaining share'],
+ rfe:["Toast is still not profitable on a GAAP basis. While losses are shrinking, the company needs to keep growing to cover its operating costs. Any slowdown in restaurant adoption could delay profitability significantly.",
+      "22% gross margins are low for a software company (most SaaS companies target 70%+). This is because Toast bundles hardware and payments, which have much lower margins than pure software.",
+      "Restaurant businesses fail at high rates — over 60% in the first 3 years. Each restaurant closure means Toast loses a customer and its future payment revenue. Economic downturns hit restaurants especially hard.",
+      "Square (now Block) has a strong brand and large merchant base. They're actively targeting restaurants. While Toast has a dedicated focus, Square's ecosystem and financial resources make them a serious long-term threat."],
+ xsc:68,verdict:'hold',
+ vrd:"Toast dominates restaurant technology with strong adoption and a clear path to profitability. Still loss-making with competitive pressures. A hold — monitor for profitability milestone which would make this a buy.",
+ avTk:'TOST'},
+
+{id:'DUOL',n:'Duolingo',e:'duolingo.com',tk:'DUOL',reg:'USA',sec:'EdTech',tag:'gem',
+ pr:245,chg:1.5,mc:10000,
+ _y:{rev:[250,370,531,748],ni:[-128,-60,2,100],eps:[-3.40,-1.57,0.02,2.43],pe:98,roe:14,de:0.2,fcf:185,gm:73,rg:41,cfo:210},
+ _q:{rev:[186,190,195,177],ni:[24,25,27,24],eps:[0.58,0.61,0.66,0.58]},
+ gf:['41% revenue growth','Finally profitable in 2023','73% gross margin','103M daily active users','Subscription model with high retention'],
+ gfe:["Duolingo's revenue grew 41% — from $531M to $748M in one year. This explosive growth comes from converting free users to paid subscriptions and expanding into new markets like Japan, Brazil and India.",
+      "After years of investment, Duolingo achieved GAAP profitability in 2023. This validates the business model and opens the door to institutional investors who require profitability as a minimum threshold.",
+      "73% gross margins confirm Duolingo is a true software business. The app costs almost nothing per additional user, so every new subscriber is nearly pure profit — this is what makes software businesses so powerful.",
+      "103 million daily active users is staggering for an education app. High DAUs mean strong engagement, which translates to conversion from free to paid and word-of-mouth growth.",
+      "Duolingo Max and Duolingo for Schools are subscription products with high retention. Once people make learning a daily habit, they keep paying — reducing the cost of keeping customers."],
+ rf:['High 98x P/E valuation','Free tier cannibalizes paid subscriptions','Competition from AI tutors and ChatGPT','Relies heavily on gamification — learning outcomes debated'],
+ rfe:["At 98x earnings, the market is pricing in many years of strong growth. Duolingo must keep its growth rate above 30%+ or the stock will reprice lower. High valuation creates high expectations.",
+      "Duolingo's generous free tier means many users never feel pressure to pay. Converting free-to-paid is the key challenge — and anything that improves the free experience (like AI) could reduce conversions.",
+      "ChatGPT and AI tutors are becoming very capable at language teaching. If AI-powered free tools become as effective as Duolingo, the company's competitive moat could erode quickly.",
+      "Critics argue Duolingo teaches phrases but not real fluency. If users realize they're not making genuine progress, retention could drop. The company needs to prove real learning outcomes to sustain growth."],
+ xsc:74,verdict:'buy',
+ vrd:"Duolingo is a rare profitable high-growth edtech company with a massive user base. AI risk is real but manageable given Duolingo's data advantage. Buy on dips — excellent long-term growth story.",
+ avTk:'DUOL'},
+
+{id:'MNDY',n:'Monday.com',e:'monday.com',tk:'MNDY',reg:'USA',sec:'Work Management',tag:'gem',
+ pr:245,chg:0.7,mc:13500,
+ _y:{rev:[519,729,900,1053],ni:[-194,-170,-70,18],eps:[-3.77,-3.24,-1.31,0.32],pe:380,roe:3,de:0.3,fcf:195,gm:88,rg:17,cfo:240},
+ _q:{rev:[261,265,270,257],ni:[4,5,5,4],eps:[0.07,0.08,0.08,0.07]},
+ gf:['88% gross margin — best in class','Just turned profitable','$195M free cash flow','180k+ paying customers','Strong platform expansion into CRM/Dev'],
+ gfe:["88% gross margins are among the highest in the entire SaaS industry. This means almost every dollar of new revenue flows directly to the bottom line — an extraordinary business quality indicator.",
+      "Monday.com just crossed into GAAP profitability after years of investment. This inflection point often marks the beginning of a stock re-rating as analysts upgrade price targets and institutional investors enter.",
+      "Generating $195M in free cash flow while still growing means Monday.com doesn't need to raise more money. This financial independence is a major strength — no dilution, no debt dependency.",
+      "180,000+ paying customers span every industry from construction to healthcare to tech. This diversification means no single industry slowdown can derail the company.",
+      "Monday.com expanded beyond project management into CRM, developer tools, and marketing workflows. This horizontal expansion dramatically increases the total market they can serve."],
+ rf:['Very expensive at 380x P/E','Asana and Notion compete directly','SMB focus vulnerable in recessions','Growth has slowed to 17%'],
+ rfe:["380x P/E is extremely expensive — even for a fast-growing software company. At this valuation, the stock has very little margin for error. One missed quarter could cause a 20-30% correction.",
+      "Asana has enterprise focus, Notion has viral adoption, ClickUp has aggressive pricing. All three are fighting for the same customers. Monday.com must keep innovating to stay ahead.",
+      "A significant portion of Monday's customers are small businesses. SMBs cut software spending first in recessions. This creates revenue vulnerability during economic downturns.",
+      "17% revenue growth, while still healthy, is a slowdown from 40%+ growth in prior years. As the company gets larger, it's harder to maintain high growth rates. The market may penalize further deceleration."],
+ xsc:71,verdict:'hold',
+ vrd:"Monday.com has elite gross margins and strong adoption but a sky-high valuation and slowing growth. Hold for now — the business is excellent but current pricing leaves little room for error.",
+ avTk:'MNDY'},
+
+{id:'IOT',n:'Samsara',e:'samsara.com',tk:'IOT',reg:'USA',sec:'IoT / Fleet Tech',tag:'gem',
+ pr:38,chg:1.1,mc:21000,
+ _y:{rev:[427,652,937,1165],ni:[-370,-285,-193,-125],eps:[-0.75,-0.56,-0.37,-0.24],pe:null,roe:-35,de:0.5,fcf:55,gm:68,rg:35,cfo:80},
+ _q:{rev:[288,292,297,288],ni:[-31,-30,-33,-31],eps:[-0.06,-0.06,-0.06,-0.06]},
+ gf:['35% revenue growth','68% gross margin','Annual Recurring Revenue $1.1B+','Large enterprise contracts','Losses narrowing every quarter'],
+ gfe:["35% revenue growth on a $1.1B revenue base is exceptional. Samsara connects physical operations — trucks, equipment, factories — to software. As more physical industries digitize, Samsara's market grows.",
+      "68% gross margins for hardware+software is very impressive. Most IoT companies have poor margins due to hardware costs. Samsara's software-heavy model creates a very efficient business.",
+      "Annual Recurring Revenue above $1.1B means Samsara has highly predictable, locked-in income. ARR businesses are valued higher because investors can forecast future revenue with confidence.",
+      "Samsara's enterprise customers include logistics companies, utilities, and construction firms with 10-year operating horizons. These long contracts create very stable, recurring revenue streams.",
+      "Net losses are shrinking every quarter from $370M in FY2022 to $125M in FY2024. This trajectory suggests Samsara will reach profitability by FY2026 — a positive catalyst for the stock."],
+ rf:['Still loss-making','Hardware dependency creates supply chain risk','Verizon Connect and Geotab compete directly','Customer churn if physical operations slow'],
+ rfe:["Despite revenue growth, Samsara is still burning significant cash. In a tight credit environment, loss-making companies can struggle to raise additional funding on favorable terms.",
+      "Samsara ships physical hardware (cameras, sensors) to customers. Supply chain disruptions, chip shortages, or manufacturing issues can delay installations and hurt revenue.",
+      "Verizon Connect and Geotab are established players in fleet management with deep carrier relationships. They have significant advantages in certain segments, particularly telecom-bundled fleet services.",
+      "Samsara's customers are physical operations companies — transportation, construction, field services. Economic slowdowns hit these industries hard, potentially causing customers to pause or reduce their IoT spending."],
+ xsc:72,verdict:'buy',
+ vrd:"Samsara is a hidden gem in the industrial IoT space with strong ARR growth and impressive margins for its model. Path to profitability is clear. Buy for investors patient enough to hold through the profitability inflection.",
+ avTk:'IOT'},
+
+{id:'PLTR',n:'Palantir',e:'palantir.com',tk:'PLTR',reg:'USA',sec:'AI / Data Analytics',tag:'growth',
+ pr:75,chg:2.1,mc:162000,
+ _y:{rev:[1906,1992,2229,2865],ni:[-520,-374,210,462],eps:[-0.23,-0.17,0.09,0.20],pe:375,roe:14,de:0.1,fcf:695,gm:80,rg:29,cfo:702},
+ _q:{rev:[704,726,762,673],ni:[114,116,149,83],eps:[0.05,0.05,0.06,0.04]},
+ gf:['29% revenue growth accelerating','Consistently profitable since 2023','$695M free cash flow','US commercial business growing 55%','AI platform gaining major enterprise wins'],
+ gfe:["Palantir's revenue is accelerating — 29% growth is faster than prior years. The AI boom is driving demand for Palantir's data analysis platforms in both government and commercial sectors.",
+      "Palantir achieved consistent GAAP profitability in 2023 and maintained it through 2024. For a company once known only for government contracts, commercial profitability validates the business model.",
+      "$695M in free cash flow is very strong for a company of Palantir's size. This cash funds product development, sales expansion, and potential acquisitions without needing to dilute shareholders.",
+      "US commercial revenue grew 55% — meaning US businesses are adopting Palantir's AI platform rapidly. This diversification away from government contracts reduces risk and expands the addressable market significantly.",
+      "Palantir's AIP (Artificial Intelligence Platform) is winning deals with major enterprises like BP, Hertz, and hospitals. These large, multi-year contracts provide visibility into future revenue."],
+ rf:['Extremely expensive at 375x P/E','Heavy government dependence historically','CEO controversial public statements','Competition from ServiceNow and Snowflake'],
+ rfe:["At 375x P/E, Palantir is one of the most expensive large-cap stocks in the market. The current stock price assumes everything goes perfectly for many years. Any disappointment would cause severe correction.",
+      "While commercial revenue is growing, Palantir still depends heavily on US government contracts for a large portion of revenue. Government budget cuts or contract cancellations could significantly impact the business.",
+      "CEO Alex Karp's provocative public statements and unusual compensation packages have divided investors. Management controversy can create uncertainty and deter conservative institutional investors.",
+      "ServiceNow and Snowflake are both expanding into AI analytics, competing for the same enterprise IT budgets. These are well-capitalized competitors with existing enterprise relationships."],
+ xsc:73,verdict:'hold',
+ vrd:"Palantir has exceptional technology and accelerating growth but the valuation has run far ahead of fundamentals. Hold current positions — the story is real but buying at current prices requires high risk tolerance.",
+ avTk:'PLTR'},
+
+{id:'APP',n:'AppLovin',e:'applovin.com',tk:'APP',reg:'USA',sec:'Ad Tech / Mobile',tag:'growth',
+ pr:310,chg:1.8,mc:103000,
+ _y:{rev:[2818,3283,4282,4712],ni:[-191,357,1056,1578],eps:[-0.54,1.01,2.98,4.48],pe:69,roe:850,de:3.1,fcf:1620,gm:72,rg:43,cfo:1560},
+ _q:{rev:[1160,1200,1250,1102],ni:[391,410,434,343],eps:[1.11,1.17,1.25,0.97]},
+ gf:['43% revenue growth','$1.6B free cash flow','Massive profit growth 3x YoY','AI-powered AXON ad engine key differentiator','Gaming app portfolio generating stable cash'],
+ gfe:["AppLovin grew revenue 43% and net income went from $357M to $1.578B in just one year. This is an extraordinary acceleration. AXON 2.0, their AI ad matching engine, dramatically improved ad performance.",
+      "$1.6 billion in free cash flow is exceptional — AppLovin converts nearly all its revenue growth into actual cash. This cash is being used for massive share buybacks, directly increasing value per share.",
+      "Net income tripled from $357M to $1.578B in one year. This kind of profit acceleration is extremely rare and usually leads to major stock price appreciation as analysts revise estimates upward.",
+      "AXON 2.0 uses machine learning to match ads to users more precisely than competitors. Better matching = higher returns for advertisers = they spend more on AppLovin = revenue flywheel.",
+      "AppLovin's own gaming portfolio generates stable cash flow that funds the ad business. This diversification means AppLovin isn't entirely dependent on any single revenue stream."],
+ rf:['High debt ratio 3.1x','Ad market cyclicality','Privacy regulation risk (Apple ATT)','Competitors Unity and Google closing the gap'],
+ rfe:["AppLovin carries 3.1x debt-to-equity, which is significant. While the business generates strong cash flow to service this debt, high leverage creates risk if revenue growth slows unexpectedly.",
+      "Digital advertising is cyclical — it falls sharply in recessions as companies cut marketing budgets. AppLovin's strong recent performance partially reflects an ad market recovery, which could reverse.",
+      "Apple's App Tracking Transparency regulations limit ad targeting data. Further privacy restrictions — from Apple, Google, or regulators — could reduce the effectiveness of AppLovin's AI matching engine.",
+      "Unity Software and Google's AdMob are major competitors in mobile gaming ads. While AppLovin has pulled ahead with AXON 2.0, competitors are investing heavily to close the technology gap."],
+ xsc:81,verdict:'buy',
+ vrd:"AppLovin is one of the best-performing stocks of 2024 with extraordinary profit growth driven by AI. The debt level is a watch item but free cash flow more than covers it. Strong buy on any significant pullback.",
+ avTk:'APP'},
+
+// ══ EUROPE ════════════════════════════════════════════════════════════════════
+{id:'WISE',n:'Wise',e:'wise.com',tk:'WISE.L',reg:'Europe',sec:'Fintech / Payments',tag:'gem',
+ pr:8.5,chg:0.3,mc:8800,
+ _y:{rev:[421,847,1104,1463],ni:[-3,43,195,331],eps:[-0.01,0.04,0.19,0.32],pe:27,roe:22,de:0.1,fcf:290,gm:65,rg:33,cfo:310},
+ _q:{rev:[368,372,378,345],ni:[82,85,90,74],eps:[0.08,0.08,0.09,0.07]},
+ gf:['Revenue tripled in 3 years','33% growth while profitable','Profitable since FY2023','Best international money transfer rates globally','Network effect with 16M+ customers'],
+ gfe:["Wise grew revenue from £421M to £1.46B in three years — a 3.5x increase. This explosive growth comes from millions of people realizing they can save 5-8x on international money transfers versus banks.",
+      "Most fintech companies choose growth OR profitability. Wise achieves both — 33% revenue growth and strong £331M net income. This rare combination shows a genuinely efficient business model.",
+      "Wise became profitable in FY2023 and has been growing profits every quarter since. Profitability gives the company financial independence — no need for risky fundraising or dilutive share issuances.",
+      "Wise charges 0.35-0.5% for currency conversion versus banks charging 3-5%. This 10x cost advantage creates very powerful word-of-mouth — people who discover Wise tell everyone they know.",
+      "With 16M+ customers and growing, Wise benefits from network effects. More customers means more currency pairs, better rates, and more products — creating a flywheel that's difficult for competitors to break."],
+ rf:['Banks and Revolut competing aggressively','Regulatory risk across 70+ countries','UK market slowdown potential','Valuation premium vs traditional banks'],
+ rfe:["Traditional banks are reducing their international transfer fees and building their own digital platforms. Revolut offers similar services. The competitive pressure means Wise must keep improving its product and pricing.",
+      "Wise operates in 70+ countries, requiring financial licenses in each jurisdiction. Regulatory changes in any major market — particularly EU, UK, or US — could force costly compliance changes or restrict services.",
+      "A large portion of Wise's customer base is UK-based. Brexit-related economic uncertainty and slower UK economic growth could reduce the volume of international transfers, directly impacting revenue.",
+      "Trading at 27x earnings, Wise is priced higher than traditional payment processors. If growth slows below expectations, the valuation premium could quickly compress."],
+ xsc:80,verdict:'buy',
+ vrd:"Wise is a rare combination — fast-growing and profitable fintech solving a real problem. Clear competitive advantage in international money transfers. Strong buy for long-term investors seeking European fintech exposure.",
+ avTk:'WISE.L'},
+
+{id:'ADYEN',n:'Adyen',e:'adyen.com',tk:'ADYEN.AS',reg:'Europe',sec:'Payments Infrastructure',tag:'growth',
+ pr:1420,chg:-0.4,mc:43000,
+ _y:{rev:[1190,1316,1627,1932],ni:[435,470,478,545],eps:[14.6,15.8,16.0,18.3],pe:78,roe:20,de:0.2,fcf:880,gm:55,rg:19,cfo:910},
+ _q:{rev:[478,483,490,481],ni:[135,138,140,132],eps:[4.5,4.6,4.7,4.4]},
+ gf:['19% revenue growth with 20% ROE','€880M free cash flow','Enterprise clients: Spotify, Uber, eBay','Single platform advantage over competitors','Strong North America expansion momentum'],
+ gfe:["Adyen grew revenue 19% while generating €880M in free cash flow. High-quality growth with strong cash generation is rare — it means Adyen doesn't need to choose between growing and being profitable.",
+      "20% return on equity means Adyen earns €20 for every €100 of shareholder capital invested. For a payments infrastructure company, this is excellent — showing the business is highly efficient with its capital.",
+      "Having Spotify, Uber, McDonald's, eBay, and Microsoft as customers is the ultimate social proof. These sophisticated buyers chose Adyen over competitors because of superior technology and reliability.",
+      "Most payment companies use a patchwork of different systems — acquiring, processing, risk management. Adyen built everything on one unified platform, which is faster, cheaper, and more reliable for clients.",
+      "Adyen is growing rapidly in the United States, historically Stripe's territory. North America is the world's largest payment market, and Adyen's growth there validates its global competitive position."],
+ rf:['Valuation correction in 2023 (-50%) can repeat','Stripe competes directly in every market','2023 revenue miss damaged market trust','High single-transaction dependency on large clients'],
+ rfe:["In 2023, Adyen's stock fell 50% in one day after missing revenue targets. This showed how fragile high-valuation stocks can be. The same thing can happen again if hiring-driven costs outpace revenue.",
+      "Stripe is a $50B+ private company growing aggressively in the same markets. Stripe's developer-first approach and massive investment in new products create significant competitive pressure for Adyen.",
+      "Adyen's 2023 revenue miss (caused by slower hiring than planned, hurting sales capacity) was a reminder that execution risk is real. Missing expectations even slightly is severely punished at current valuations.",
+      "A few very large clients represent significant portions of Adyen's payment volume. If even one major client like Uber or eBay switches providers or renegotiates pricing, it can meaningfully impact revenue."],
+ xsc:76,verdict:'buy',
+ vrd:"Adyen is Europe's finest payments company with world-class clients and strong fundamentals. The 2023 correction created a better entry point. Buy with a 3-year horizon — this business continues to win.",
+ avTk:'ADYEN.AS'},
+
+{id:'TMVWY',n:'TeamViewer',e:'teamviewer.com',tk:'TMV.DE',reg:'Europe',sec:'Remote Access Software',tag:'value',
+ pr:12.5,chg:0.2,mc:2200,
+ _y:{rev:[548,566,628,674],ni:[-147,75,212,226],eps:[-0.63,0.34,0.97,1.05],pe:12,roe:45,de:2.1,fcf:185,gm:84,rg:7,cfo:200},
+ _q:{rev:[167,169,171,167],ni:[56,57,58,55],eps:[0.26,0.27,0.27,0.25]},
+ gf:['84% gross margin','Highly profitable FCF €185M','P/E of only 12x — deeply undervalued','620M+ device installations globally','Enterprise pivot showing results'],
+ gfe:["84% gross margins for a software business means TeamViewer is extremely efficient. Every new customer added costs almost nothing — pure software businesses scale beautifully as the user base grows.",
+      "TeamViewer generates €185M in free cash flow on €674M revenue — a 27% free cash flow margin. This is exceptional cash generation that the company uses to pay down debt and buy back shares.",
+      "At just 12x earnings, TeamViewer is priced like a slow-growth utility company, yet it serves 620M devices globally. This valuation disconnect creates a strong margin of safety for value investors.",
+      "620 million device installations means TeamViewer is installed on one in every 12 computers on Earth. This massive installed base provides both stickiness and potential for product upsells.",
+      "TeamViewer's pivot from consumer to enterprise remote access is working. Enterprise customers pay 10-100x more than individual users and have much lower churn rates — improving revenue quality."],
+ rf:['Slow 7% revenue growth','Heavy debt from 2019 LBO','Sponsor exit overhang (Permira)','Microsoft Teams/AnyDesk eroding consumer share'],
+ rfe:["7% revenue growth is low for a software company. TeamViewer grew rapidly during COVID as remote work exploded, but post-COVID normalization slowed growth significantly. Re-accelerating growth is the key challenge.",
+      "TeamViewer was taken private in 2019 via a leveraged buyout. The resulting debt — 2.1x debt-to-equity — means a significant portion of cash flow goes to interest payments rather than shareholder returns.",
+      "Private equity firm Permira still holds a stake in TeamViewer after the IPO. Large overhang from PE exit selling can pressure the stock price as they reduce their position over time.",
+      "Microsoft Teams includes basic remote access features, and AnyDesk offers cheaper alternatives. While TeamViewer's enterprise product is superior, the consumer segment is being eroded by these competitors."],
+ xsc:69,verdict:'hold',
+ vrd:"TeamViewer is deeply undervalued with strong cash generation but slow growth and debt concerns. A value play for patient investors. Hold and monitor enterprise growth acceleration — that would be the catalyst for re-rating.",
+ avTk:'TMV.DE'},
+
+{id:'DRKW',n:'Darktrace',e:'darktrace.com',tk:'DARK.L',reg:'Europe',sec:'AI Cybersecurity',tag:'gem',
+ pr:4.8,chg:0.5,mc:3200,
+ _y:{rev:[358,415,516,620],ni:[-152,-68,-34,41],eps:[-0.24,-0.11,-0.05,0.06],pe:78,roe:8,de:0.3,fcf:62,gm:88,rg:20,cfo:72},
+ _q:{rev:[154,157,159,150],ni:[10,10,11,10],eps:[0.015,0.016,0.016,0.015]},
+ gf:['88% gross margin','Just turned profitable FY2024','AI-native cybersecurity pioneer','20% revenue growth','5,000+ enterprise customers'],
+ gfe:["88% gross margins are world-class — among the highest in any technology sector. This means Darktrace's AI cybersecurity software is genuinely scalable, with each new customer adding almost pure profit.",
+      "Darktrace achieved GAAP profitability in FY2024 after years of investment. For a cybersecurity AI company still growing at 20%, reaching profitability while growing is an important milestone that attracts institutional capital.",
+      "Darktrace invented the 'immune system' approach to cybersecurity — AI that learns normal network behaviour and detects anomalies in real time. This patented approach is genuinely differentiated from traditional rule-based security.",
+      "20% revenue growth at £620M scale shows sustainable demand for AI-powered security. As cyber threats become more sophisticated, traditional security tools fail — giving AI-native companies like Darktrace a structural tailwind.",
+      "5,000+ enterprise customers across finance, healthcare, manufacturing, and government provide revenue diversification. No single customer dominates revenue, reducing concentration risk."],
+ rf:['Competition from CrowdStrike and SentinelOne','Accounting investigation concerns (2021)','Founder departure risk','US market penetration still limited'],
+ rfe:["CrowdStrike's Falcon and SentinelOne's Singularity platform compete directly with Darktrace. Both have larger US market shares and greater sales teams. Darktrace must fight for every enterprise deal.",
+      "In 2021, Darktrace faced allegations of accounting irregularities (later largely addressed). Although cleared, such past concerns can make institutional investors cautious and create periodic stock volatility.",
+      "Darktrace's founders and key AI researchers are central to the company's reputation and technology roadmap. Any high-profile executive departure could damage customer confidence and investor sentiment.",
+      "While Darktrace is strong in Europe, its US market share remains limited compared to CrowdStrike. The US is the world's largest cybersecurity market — failure to grow there constrains long-term opportunity."],
+ xsc:72,verdict:'buy',
+ vrd:"Darktrace is a genuine AI cybersecurity pioneer now profitable and growing well. European market strength and differentiated technology make it an attractive hidden gem. Buy for investors seeking undervalued AI exposure.",
+ avTk:'DARK.L'},
+
+{id:'IONOS',n:'IONOS',e:'ionos.com',tk:'IOS.DE',reg:'Europe',sec:'Cloud Hosting',tag:'value',
+ pr:18.5,chg:0.1,mc:3200,
+ _y:{rev:[1319,1450,1607,1770],ni:[66,72,85,104],eps:[0.38,0.41,0.49,0.60],pe:31,roe:18,de:1.8,fcf:122,gm:38,rg:10,cfo:240},
+ _q:{rev:[440,444,448,438],ni:[26,26,27,25],eps:[0.15,0.15,0.15,0.15]},
+ gf:['Stable 10% revenue growth','18% ROE — efficient capital use','6M+ business customers in EU','Low-cost cloud alternative to AWS/Azure','Predictable recurring subscription revenue'],
+ gfe:["IONOS grows revenue steadily at 10% while remaining consistently profitable. Predictable, stable growth from recurring subscriptions makes IONOS a reliable business even in economic uncertainty.",
+      "18% return on equity means IONOS earns €18 for every €100 of shareholder capital. For a capital-intensive cloud infrastructure company, this is strong — showing disciplined investment and efficient operations.",
+      "6 million small and medium business customers create an extremely diversified revenue base. No single customer matters significantly, and European SMBs tend to be very sticky — once they set up hosting, they rarely move.",
+      "IONOS is the #1 cloud hosting provider for European SMBs. They offer pricing 30-50% below AWS and Azure for standard workloads. This price advantage is a structural moat for the European SMB market.",
+      "Monthly and annual subscription contracts mean IONOS can forecast revenue months in advance. This predictability is valuable — the business is operationally stable and generates consistent cash flow."],
+ rf:['Low 38% gross margins','AWS and Azure targeting European SMBs','Slow growth limits upside','Debt from 1&1 expansion'],
+ rfe:["38% gross margins are low by software standards. IONOS operates real data centers with significant hardware, energy, and staff costs. Capital expenditure will remain high as they expand infrastructure.",
+      "Amazon Web Services and Microsoft Azure are investing heavily in European SMB products. While IONOS has a pricing advantage today, large tech giants can match prices when motivated.",
+      "10% growth is reliable but limited. IONOS will not be a 3-5x stock quickly. Patient value investors are the right match — growth investors looking for excitement should look elsewhere.",
+      "IONOS used debt to fund infrastructure expansion. At 1.8x debt-to-equity, interest payments constrain how much cash is available for shareholder returns. Debt reduction is important for the investment case."],
+ xsc:65,verdict:'hold',
+ vrd:"IONOS is a reliable European cloud hosting business with stable growth and solid fundamentals. Better as an income/value investment than a growth stock. Hold for European cloud exposure with limited downside risk.",
+ avTk:'IOS.DE'},
+
+// ══ INDIA ═════════════════════════════════════════════════════════════════════
+{id:'ZOMATO',n:'Zomato',e:'zomato.com',tk:'ZOMATO.BSE',reg:'India',sec:'Food Delivery',tag:'growth',
+ pr:210,chg:0.8,mc:1900000,
+ _y:{rev:[4192,7079,12114,20000],ni:[-971,-972,351,1000],eps:[-1.1,-1.1,0.4,1.1],pe:190,roe:8,de:0.1,fcf:700,gm:65,rg:65,cfo:900},
+ _q:{rev:[4922,5006,5100,4972],ni:[248,253,260,239],eps:[0.27,0.28,0.28,0.26]},
+ gf:['65% revenue growth','First profitable year FY2024','Blinkit quick commerce growing 100% YoY','No debt — cash rich balance sheet','Market leader with 55%+ food delivery share'],
+ gfe:["Zomato grew revenue 65% in FY2024 — from ₹12,114 Cr to ₹20,000+ Cr. This growth rate at this scale is extraordinary. India's food delivery market is still in early stages with massive room to grow.",
+      "After years of losses, Zomato turned profitable in FY2024. This is the most important milestone for any growth company — proving the business model works and that losses were investments in growth, not structural problems.",
+      "Blinkit (quick grocery delivery) grew 100%+ year-on-year. Quick commerce is India's fastest-growing consumer category. Zomato acquired Blinkit at just the right time — it's now a major revenue contributor.",
+      "Zero debt means Zomato isn't paying interest to banks. Combined with growing cash generation, Zomato can invest aggressively in new markets and products without financial stress.",
+      "55%+ market share in food delivery means Zomato gets the best restaurant selection, which attracts more customers, which attracts more restaurants — a network effect that's very hard for competitors to break."],
+ rf:['High 190x P/E','Swiggy competition intensifying','Unit economics depend on delivery rider costs','Regulatory risk in platform economy'],
+ rfe:["At 190x P/E, Zomato must maintain exceptional growth for years to justify current pricing. Any slowdown — weather, economic stress, competition — would cause sharp stock price correction.",
+      "Swiggy, backed by SoftBank and Prosus, is matching Zomato feature-by-feature including quick commerce. Competition is intensifying, which will likely require continued heavy discounting and promotions.",
+      "Delivery rider costs are Zomato's largest expense. Any government regulation increasing minimum wages or gig worker benefits would directly compress margins. This regulatory risk is growing across markets.",
+      "India is creating new regulations for platform economy companies covering pricing, commissions, and worker classification. Any adverse ruling could force Zomato to change its business model significantly."],
+ xsc:77,verdict:'buy',
+ vrd:"Zomato is India's top consumer internet company with market leadership in food delivery and explosive quick commerce growth. High valuation is justified by growth rate. Buy on dips for long-term India consumption story.",
+ avTk:'ZOMATO.BSE'},
+
+{id:'NYKAA',n:'Nykaa',e:'nykaa.com',tk:'NYKAA.BSE',reg:'India',sec:'Beauty eCommerce',tag:'gem',
+ pr:165,chg:-0.3,mc:465000,
+ _y:{rev:[2440,4007,5143,6382],ni:[61,-3,40,51],eps:[0.21,-0.01,0.14,0.17],pe:950,roe:5,de:0.5,fcf:21,gm:45,rg:24,cfo:50},
+ _q:{rev:[1587,1607,1630,1558],ni:[12,13,14,12],eps:[0.04,0.04,0.05,0.04]},
+ gf:['24% revenue growth','India beauty market growing 15% annually','Online-to-offline expansion in 100+ cities','Strong brand loyalty among Indian women','Fashion vertical adding new revenue stream'],
+ gfe:["24% revenue growth means Nykaa is gaining market share in India's rapidly growing beauty market. With India's 200M+ urban women consumers and rising disposable income, the structural growth driver is powerful.",
+      "India's beauty and personal care market is growing 15% annually as urban women upgrade from local products to branded cosmetics. Nykaa is positioned perfectly at the center of this lifestyle shift.",
+      "Nykaa's physical stores across 100+ Indian cities serve as brand experience centers. Customers who visit stores spend 3-4x more online afterward — the offline presence strengthens the online business.",
+      "Nykaa has built one of India's strongest retail brands among women aged 18-45. High brand loyalty means customers return repeatedly and refer friends — lower marketing costs and higher lifetime value.",
+      "Nykaa Fashion is growing into a significant business alongside beauty. Apparel adds a massive new revenue opportunity — India's fashion eCommerce market is 5x larger than beauty."],
+ rf:['Very expensive 950x P/E','Reliance and Meesho competing hard','Low free cash flow generation','Founder selling shares concern'],
+ rfe:["950x P/E is among the most expensive valuations in Indian markets. For context, even high-growth global tech companies trade below 100x. This valuation only makes sense if Nykaa can 10x revenue over the next decade.",
+      "Reliance's JioMart and Tira beauty platform have massive distribution advantages. Meesho offers cheaper alternatives with social commerce. Both represent existential competitive threats that could compress Nykaa's margins.",
+      "Despite ₹6,382 Cr in revenue, Nykaa generates only ₹21 Cr in free cash flow. This razor-thin free cash flow generation means the company depends on continued investor funding to sustain growth investments.",
+      "Founder Falguni Nayar and promoter group have been selling shares periodically. Insider selling, while often for personal reasons, can signal concerns about near-term stock performance and creates market uncertainty."],
+ xsc:61,verdict:'hold',
+ vrd:"Nykaa has built a great brand in a growing market but the valuation is extreme even by growth company standards. Hold for brand value — but wait for a significant correction before adding. Better entry points will come.",
+ avTk:'NYKAA.BSE'},
+
+{id:'POLICYBZR',n:'PB Fintech',e:'policybazaar.com',tk:'POLICYBZR.BSE',reg:'India',sec:'Insurance Tech',tag:'gem',
+ pr:1550,chg:1.2,mc:690000,
+ _y:{rev:[1428,1987,2558,3438],ni:[-832,-487,-9,54],eps:[-20.7,-12.1,-0.22,1.3],pe:1192,roe:2,de:0.1,fcf:10,gm:80,rg:34,cfo:35},
+ _q:{rev:[855,868,880,835],ni:[13,14,15,12],eps:[0.32,0.34,0.36,0.30]},
+ gf:['34% revenue growth','Near profitability — losses down 97%','80% gross margin','Online insurance market still <5% penetrated','PolicyBazaar brand trusted by 15M customers'],
+ gfe:["PB Fintech grew revenue 34% while cutting losses from ₹487 Cr to just ₹9 Cr — a 98% improvement. This near-profitability trajectory on strong growth is the ideal setup for a high-growth company reaching maturity.",
+      "Less than 5% of India's 1.4 billion people buy insurance online. The remaining 95% are PB Fintech's addressable market. This massive untapped opportunity means growth can continue for 10+ years.",
+      "80% gross margins for an insurance comparison platform mean PB Fintech's core business model is very efficient. They don't underwrite insurance risk — they earn commissions by connecting buyers to insurers.",
+      "PolicyBazaar has invested heavily in brand building and is now synonymous with online insurance in India. Brand recognition reduces customer acquisition costs and creates a self-reinforcing competitive advantage.",
+      "PaisaBazaar (loan comparison) and Docprime (health) provide revenue diversification. A multi-product financial services platform is much more valuable than a single-product comparison site."],
+ rf:['Extreme 1192x P/E','Just turned profitable — fragile','IRDAI regulatory tightening','LIC and traditional insurers building digital channels'],
+ rfe:["1192x P/E is extraordinarily expensive. Even optimistic projections require enormous growth for decades to justify this price. The valuation assumes everything goes right — leaving no margin for safety.",
+      "PB Fintech just barely turned profitable. A single quarter of increased spending or revenue slowdown could push it back to losses. Near-term profitability is fragile and needs multiple quarters to confirm.",
+      "India's insurance regulator IRDAI frequently changes commission structures and distribution rules. Any regulatory change reducing commissions or adding compliance costs would directly hurt PB Fintech's margins.",
+      "Life Insurance Corporation (LIC), the dominant Indian insurer, is building digital distribution channels. If traditional insurers create better digital tools, they could bypass comparison platforms like PolicyBazaar."],
+ xsc:66,verdict:'hold',
+ vrd:"PB Fintech is a compelling India fintech story with massive market opportunity and near-profitability. The valuation is very stretched. Watch for sustained profitability over 3+ quarters, then it becomes a stronger buy.",
+ avTk:'POLICYBZR.BSE'},
+
+{id:'DELHIVERY',n:'Delhivery',e:'delhivery.com',tk:'DELHIVERY.BSE',reg:'India',sec:'Logistics',tag:'gem',
+ pr:335,chg:-0.4,mc:245000,
+ _y:{rev:[5911,7225,7833,8400],ni:[-1001,-1008,-249,-80],eps:[-13.8,-13.9,-3.4,-1.1],pe:null,roe:-6,de:0.4,fcf:-20,gm:17,rg:7,cfo:80},
+ _q:{rev:[2080,2100,2120,2100],ni:[-20,-18,-22,-20],eps:[-0.28,-0.25,-0.30,-0.28]},
+ gf:['Market leader in e-commerce logistics','Losses reduced 90% in 2 years','Growing B2B supply chain division','6,000+ delivery locations across India','Proprietary technology reducing delivery costs'],
+ gfe:["Delhivery delivers for every major Indian eCommerce company — Meesho, Myntra, Amazon India, Flipkart. As India's eCommerce grows 25% annually, Delhivery's volume grows without needing to win new customers.",
+      "Net losses fell from ₹1,008 Cr to ₹80 Cr in just two years — a 92% improvement. This dramatic loss reduction on relatively modest revenue growth shows Delhivery is finding operating leverage in its network.",
+      "B2B supply chain services (moving goods between factories, warehouses, and stores) is growing rapidly and carries much better margins than last-mile delivery. This segment diversifies revenue and improves overall profitability.",
+      "6,000+ delivery locations covering 98% of India's pin codes means Delhivery can deliver everywhere. This nationwide coverage is a 5-year built asset — very expensive for any competitor to replicate.",
+      "Delhivery's proprietary D-Cal optimization system reduces delivery costs by routing more packages through efficient paths. Technology investment is gradually improving cost efficiency as scale increases."],
+ rf:['Not yet profitable','Low 17% gross margin','Amazon and Flipkart have their own logistics','Capital intensive — needs continuous investment'],
+ rfe:["Delhivery is still not profitable. While losses are shrinking, ongoing losses require continued cash reserves. Investors must be comfortable with a 1-2 year timeline to profitability.",
+      "17% gross margins are typical for logistics but constrain the profit ceiling. Unlike software businesses where margins can reach 80%+, logistics is fundamentally capital and labour intensive.",
+      "Amazon Logistics and Ekart (Flipkart's logistics) handle much of their own delivery. As eCommerce giants bring more volume in-house, Delhivery's growth could be constrained by losing top customers.",
+      "Warehouses, vehicles, technology infrastructure, and sorting centers require continuous capital investment. Any slowdown in funding or revenue growth could force Delhivery to reduce investment, hurting service quality."],
+ xsc:63,verdict:'hold',
+ vrd:"Delhivery is building India's logistics backbone with improving unit economics. Still loss-making but on a clear path. Hold — wait for first consistent profitable quarter to confirm the investment thesis.",
+ avTk:'DELHIVERY.BSE'},
+
+{id:'IRCTC',n:'IRCTC',e:'irctc.co.in',tk:'IRCTC.BSE',reg:'India',sec:'Travel / Rail',tag:'value',
+ pr:820,chg:0.5,mc:655000,
+ _y:{rev:[3272,3705,4315,4800],ni:[984,1100,1439,1650],eps:[12.3,13.8,18.0,20.6],pe:40,roe:38,de:0.0,fcf:1500,gm:50,rg:11,cfo:1600},
+ _q:{rev:[1196,1210,1223,1171],ni:[403,409,415,423],eps:[5.0,5.1,5.2,5.3]},
+ gf:['Monopoly on India rail ticketing','38% ROE — extremely efficient','Zero debt, strong cash generation','Growing Namma Yatri and tourism revenues','Consistent 11% revenue growth'],
+ gfe:["IRCTC has a 100% monopoly on online Indian Railway ticket bookings — no competitor can enter this market. 14 million tickets sold daily through a platform only IRCTC can legally operate. Monopolies are the ultimate business moat.",
+      "38% return on equity is exceptional for any company. IRCTC earns ₹38 for every ₹100 of shareholder capital — achieved with zero debt and minimal capital investment. This capital efficiency creates compounding returns.",
+      "Zero debt means all of IRCTC's earnings are available for dividends and growth, with no interest payments. Combined with ₹1,500+ Cr in annual free cash flow, IRCTC is a cash-generating machine.",
+      "IRCTC is expanding into tourism packages, hotel bookings, and catering services within Indian Railways. These adjacent businesses leverage the existing monopoly rail platform to create new revenue streams.",
+      "India's railway passenger traffic grows reliably with GDP. As India's middle class expands and more people travel, IRCTC's transaction volumes naturally increase without needing to win competitive battles."],
+ rf:['Government ownership creates policy risk','Growth limited by railway system capacity','Low P/E suggests market sees slow growth','Commission rate changes by government possible'],
+ rfe:["Being government-controlled (62% government ownership) means business decisions can be influenced by policy rather than pure business logic. Government could change commission structures or add competitors at any time.",
+      "IRCTC's growth is constrained by Indian Railways' ability to run more trains. Infrastructure limitations mean IRCTC cannot grow much faster than the railway system itself — a natural growth ceiling.",
+      "At 40x P/E, IRCTC trades below many high-growth Indian companies. The market sees IRCTC as a stable, slow-growth utility. This limits the potential for multiple expansion-driven stock appreciation.",
+      "The government has previously reduced IRCTC's per-ticket commission from ₹30 to ₹15 and then restored it. Any future commission reduction would directly reduce IRCTC's revenue without any offset."],
+ xsc:78,verdict:'buy',
+ vrd:"IRCTC is one of India's best businesses — a monopoly with zero debt and exceptional returns. Low political risk tolerance needed. Buy for stable compounding returns — this is India's most defensible company.",
+ avTk:'IRCTC.BSE'},
+
+{id:'SWIGGY',n:'Swiggy',e:'swiggy.com',tk:'SWIGGY.BSE',reg:'India',sec:'Food Delivery',tag:'growth',
+ pr:380,chg:1.0,mc:855000,
+ _y:{rev:[5705,8265,11247,15000],ni:[-3629,-4179,-2350,-1400],eps:[-16.1,-18.5,-10.4,-6.2],pe:null,roe:-45,de:0.2,fcf:-800,gm:46,rg:33,cfo:-500},
+ _q:{rev:[3697,3741,3784,3778],ni:[-350,-335,-365,-350],eps:[-1.55,-1.48,-1.62,-1.55]},
+ gf:['33% revenue growth','Losses halved in 2 years','Instamart quick commerce growing fast','IPO fresh capital for expansion','Strong tier-2/3 city expansion'],
+ gfe:["Swiggy grew revenue 33% while cutting losses by 40% — from ₹4,179 Cr to ₹2,350 Cr. This combination of strong growth and improving unit economics is exactly the trajectory investors look for.",
+      "Instamart grew 80%+ in FY2024, making quick grocery delivery a major Swiggy business line. Quick commerce in India is growing faster than food delivery and carries higher order values.",
+      "Swiggy's 2024 IPO raised significant fresh capital. This war chest funds Instamart expansion, technology development, and competitive positioning against Zomato — without needing to dilute further soon.",
+      "Swiggy is growing faster than Zomato in tier-2 and tier-3 Indian cities where delivery culture is newer. These emerging markets are less competitive and have strong growth potential.",
+      "Bundling food delivery, quick commerce, and Swiggy Genie (pickup/drop) on one platform creates customer stickiness. Multi-service users have much higher lifetime value than single-service users."],
+ rf:['Still deeply loss-making','Zomato has stronger profitability','High cash burn rate','Intense quick commerce competition from Zepto/Blinkit'],
+ rfe:["Swiggy burns hundreds of crores of cash every quarter. Despite IPO capital, sustained losses require careful cash management. If losses don't improve faster, additional fundraising may be needed.",
+      "Zomato achieved profitability in 2024 while Swiggy remains loss-making. This creates a narrative disadvantage — Swiggy must close this profitability gap or risk being seen as the structurally weaker competitor.",
+      "Swiggy spends heavily on discounts, delivery subsidies, and marketing to compete with Zomato. This high cash burn rate means the company needs growth to always outpace spending — any slowdown is dangerous.",
+      "Blinkit (Zomato), Zepto, and BigBasket are all competing aggressively in quick grocery delivery. This is an expensive battle — Swiggy must spend heavily on dark stores and inventory to compete."],
+ xsc:62,verdict:'hold',
+ vrd:"Swiggy is a strong business in a growing market but trails Zomato on profitability. The IPO creates a better balance sheet for competition. Hold and watch — improving unit economics over next 6 months is the buy trigger.",
+ avTk:'SWIGGY.BSE'},
+
+// ══ ASIA / GLOBAL ═════════════════════════════════════════════════════════════
+{id:'SE',n:'Sea Limited',e:'sea.com',tk:'SE',reg:'Asia',sec:'Gaming / eCommerce / Fintech',tag:'growth',
+ pr:75,chg:0.9,mc:43000,
+ _y:{rev:[7725,12449,13063,14135],ni:[-2875,-1608,159,463],eps:[-5.18,-2.86,0.28,0.82],pe:91,roe:10,de:0.5,fcf:390,gm:44,rg:8,cfo:590},
+ _q:{rev:[3492,3541,3602,3500],ni:[114,117,124,108],eps:[0.20,0.21,0.22,0.19]},
+ gf:['Profitable since FY2023','$390M free cash flow','Three business lines: Garena / Shopee / SeaMoney','Southeast Asia eCommerce leader','Revenue growing again after 2022 slowdown'],
+ gfe:["Sea Limited has three businesses in one: Garena (gaming), Shopee (eCommerce), and SeaMoney (fintech). This multi-business structure means revenue diversification across gaming cycles, consumer spending, and financial services.",
+      "After dramatic losses in 2021-2022, Sea achieved profitability in 2023 and continued in 2024. This turnaround shows management's ability to cut costs and focus on quality growth — a major credibility boost.",
+      "$390M in free cash flow means Sea generates real cash and doesn't need external funding to operate. This financial independence is critical for sustaining growth through Southeast Asia's economic cycles.",
+      "Shopee is the #1 eCommerce platform across Thailand, Vietnam, Philippines, Malaysia, and Indonesia — representing 700M+ people with rapidly growing middle classes and smartphone penetration.",
+      "SeaMoney (digital banking, digital wallets, buy-now-pay-later) serves millions of underbanked Southeast Asians. This fintech business is growing faster than Shopee and has potentially higher long-term margins."],
+ rf:['Gaming revenue declining (Free Fire losing users)','TikTok Shop / Lazada competition in eCommerce','Southeast Asian regulatory risks','8% growth rate too slow for 91x P/E'],
+ rfe:["Free Fire, Sea's flagship game, is losing daily active users as the game ages. Gaming revenue is the highest-margin segment — sustained Garena decline will pressure overall profitability.",
+      "TikTok Shop is growing rapidly across Southeast Asia, and Lazada (backed by Alibaba) is fighting back with heavy discounting. Shopee must invest heavily to defend market share against well-funded rivals.",
+      "Operating across 10 different regulatory jurisdictions in Southeast Asia means Sea faces complex compliance environments. Any one country's fintech or eCommerce regulations could significantly impact operations.",
+      "Sea's revenue grew only 8% in FY2024 — a steep slowdown from 60%+ growth during peak COVID tailwinds. At 91x P/E, the market needs to see meaningful re-acceleration to sustain the current valuation."],
+ xsc:70,verdict:'hold',
+ vrd:"Sea Limited is Southeast Asia's internet giant at a potential inflection point after its cost restructuring. Hold and monitor: if gaming stabilizes and Shopee re-accelerates, this becomes a strong buy. Currently fairly valued.",
+ avTk:'SE'},
+
+{id:'GRAB',n:'Grab',e:'grab.com',tk:'GRAB',reg:'Asia',sec:'Super App / Delivery',tag:'gem',
+ pr:4.2,chg:0.6,mc:16800,
+ _y:{rev:[1431,1432,2361,2811],ni:[-1740,-1740,-485,-169],eps:[-0.44,-0.43,-0.12,-0.04],pe:null,roe:-12,de:0.6,fcf:-100,gm:38,rg:19,cfo:-80},
+ _q:{rev:[688,697,706,720],ni:[-42,-40,-44,-43],eps:[-0.01,-0.01,-0.01,-0.01]},
+ gf:['Losses down 97% from peak','Revenue grew 19%','Super-app covering rides/delivery/payments in 8 countries','ASEAN market structural growth','Near-profitability inflection point'],
+ gfe:["Grab's losses fell from $1.74B to $169M — a 90%+ improvement in two years. This dramatic turnaround while still growing 19% shows Grab found its path to profitability without sacrificing growth.",
+      "Grab operates in 8 Southeast Asian countries including Indonesia, the world's 4th largest nation. ASEAN is one of the fastest-growing economic regions — Grab's market is growing naturally every year.",
+      "Grab's super-app bundles rides, food delivery, groceries, and payments. Customers who use 3+ services have dramatically lower churn. This cross-service lock-in creates durable competitive advantage.",
+      "19% revenue growth despite a difficult 2023 macro environment shows Grab's services are necessity-level for urban Southeast Asians. Essential-service companies are more resilient in economic downturns.",
+      "Grab is 1-2 profitable quarters away from turning the corner. Each quarter shows sequential improvement. The inflection to profitability often creates the biggest stock returns as analyst estimates get upgraded."],
+ rf:['Still loss-making','GoTo (Indonesia) competing on home ground','Low margins in ride-hailing and delivery','US regulatory scrutiny of foreign tech'],
+ rfe:["Despite dramatic improvement, Grab still burns cash. With $3B+ in cash reserves from its 2021 SPAC listing, survival is not at risk, but sustained losses hurt investor confidence and limit growth investment capacity.",
+      "GoTo (Gojek+Tokopedia) is Grab's main competitor in Indonesia — ASEAN's largest market. GoTo has deep local roots and government relationships that give it structural advantages in the Indonesian market.",
+      "Ride-hailing and food delivery have thin margins globally — even profitable players like Uber earn low single-digit margins. Grab's path to high profitability depends on financial services, which is still scaling.",
+      "As a Singapore-headquartered company with US listing, Grab faces scrutiny from multiple regulators. Geopolitical tensions between US and Southeast Asia could create compliance complications."],
+ xsc:66,verdict:'hold',
+ vrd:"Grab is near its profitability inflection with improving fundamentals across Southeast Asia. The loss trajectory is excellent. Hold with a buy-on-profitability strategy — once Grab confirms two profitable quarters, upgrade to buy.",
+ avTk:'GRAB'},
+
+{id:'MELI',n:'MercadoLibre',e:'mercadolibre.com',tk:'MELI',reg:'LatAm',sec:'eCommerce / Fintech',tag:'growth',
+ pr:1850,chg:1.1,mc:94000,
+ _y:{rev:[7069,10534,14475,20000],ni:[83,828,1340,2000],eps:[1.63,16.33,26.41,39.40],pe:47,roe:42,de:1.2,fcf:1800,gm:57,rg:38,cfo:2600},
+ _q:{rev:[4939,5000,5060,4900],ni:[495,502,515,488],eps:[9.75,9.87,10.12,9.61]},
+ gf:['38% revenue growth','42% ROE — exceptional capital efficiency','$1.8B free cash flow','Latin America eCommerce and fintech leader','Mercado Pago fintech growing faster than eCommerce'],
+ gfe:["MercadoLibre grew revenue 38% — from $14.5B to $20B in one year. Serving 600M people across Latin America, MELI benefits from the region's rapid digitization, rising middle class, and growing smartphone access.",
+      "42% return on equity means MercadoLibre creates $42 of profit for every $100 of shareholder investment. This elite capital efficiency shows a genuinely excellent business that compounds value exceptionally well.",
+      "$1.8B in free cash flow gives MercadoLibre full financial flexibility — to expand into new markets, invest in logistics, and develop new financial products without diluting shareholders.",
+      "Mercado Pago processes $200B+ in payments annually. Digital payments in Latin America are growing 25%+ per year as cash gives way to digital wallets. MELI is the #1 fintech across Brazil, Mexico, and Argentina.",
+      "Mercado Pago's lending business (BNPL, SMB loans, consumer credit) is growing rapidly. Financial services have much higher margins than eCommerce logistics — this business mix shift will improve profitability over time."],
+ rf:['Latin American currency/inflation risk','Amazon Brazil competing directly','Political instability in key markets','Argentina hyperinflation exposure'],
+ rfe:["Latin America has historically suffered from currency devaluations and high inflation — especially Argentina and Brazil. MELI reports in USD but earns in local currencies, creating real exchange rate risk.",
+      "Amazon is investing billions in Brazilian logistics infrastructure to compete with MercadoLibre. Amazon Prime's expansion in Brazil creates competitive pressure in MELI's largest market.",
+      "Political changes in Brazil, Mexico, and Argentina can bring new regulations affecting eCommerce, digital payments, and lending. Latin American political environments are less stable than developed markets.",
+      "Argentina is experiencing 100%+ annual inflation. While MELI has adapted its Argentine operations, sustained hyperinflation makes business planning very difficult and can hurt reported USD earnings."],
+ xsc:84,verdict:'buy',
+ vrd:"MercadoLibre is Latin America's answer to Amazon + PayPal + Shopify combined. Exceptional fundamentals with 38% growth and 42% ROE. The undisputed e-commerce and fintech champion of 700M people. Strong buy.",
+ avTk:'MELI'},
+
+{id:'NU',n:'Nubank',e:'nubank.com.br',tk:'NU',reg:'LatAm',sec:'Digital Banking',tag:'gem',
+ pr:12.5,chg:0.8,mc:59000,
+ _y:{rev:[1688,4792,8034,11500],ni:[-49,1069,1033,1700],eps:[-0.01,0.22,0.21,0.34],pe:37,roe:24,de:2.1,fcf:900,gm:60,rg:43,cfo:1100},
+ _q:{rev:[2843,2882,2921,2854],ni:[424,431,440,405],eps:[0.085,0.086,0.088,0.081]},
+ gf:['43% revenue growth','$1.7B net income in FY2024','105M+ customers in 3 countries','Zero physical branches = ultra-low costs','Financial inclusion impact growing deposits rapidly'],
+ gfe:["Nubank grew from 70M to 105M+ customers — adding 35M customers in one year. With 35% of Brazil's entire adult population as customers, Nubank's scale is extraordinary for a company founded just 12 years ago.",
+      "With $1.7B in net income on $11.5B in revenue, Nubank has 15% net margins — excellent for a bank. Traditional banks have branches, buildings, and thousands of staff. Nubank is 100% digital with ultra-low costs.",
+      "No physical branches means Nubank's cost to serve each customer is $0.80 versus $300+ for traditional banks. This structural cost advantage allows Nubank to offer better rates and still be very profitable.",
+      "43% revenue growth at $11.5B revenue scale is exceptional. Revenue nearly tripled from $4.8B to $11.5B in two years. This growth comes from customers adopting more products — loans, investments, insurance.",
+      "Nubank is expanding into Mexico and Colombia after mastering Brazil. Latin America has 400M+ underbanked people. Each new market represents a decades-long growth opportunity for a digital-first bank."],
+ rf:['High debt (Brazilian banking regulations)','Brazil economic cycles affect credit quality','Competition from Itau and incumbents going digital','37x P/E for a bank is high'],
+ rfe:["Banks by definition take deposits (liabilities) and make loans (assets). Nubank's 2.1x debt-to-equity is normal for a bank but creates sensitivity to interest rate changes and credit cycles in Brazil.",
+      "In economic downturns, Nubank's credit card and loan customers may default more. Brazil's economy is cyclical — a recession would increase bad loans and hurt profitability significantly.",
+      "Itau, Bradesco, and BTG Pactual are all building competitive digital banking products. With their existing customer bases and banking licenses, they can compete effectively on many dimensions.",
+      "37x P/E is expensive relative to traditional banks (typically 8-12x) but Nubank grows much faster. If growth slows toward the 20-25% range, the premium multiple will likely compress."],
+ xsc:80,verdict:'buy',
+ vrd:"Nubank is one of the most impressive fintech growth stories globally — 105M customers, profitable, 43% growth. Digital banking penetration in Latin America is still early. Strong buy for quality growth investors.",
+ avTk:'NU'}
+];
+
+// ─── METRIC EXPLANATIONS ─────────────────────────────────────────────────────
+const MET={
+  'P/E':{t:'P/E Ratio',sub:'Price to Earnings',w:"P/E tells you how many years of profits you're paying for. If P/E is 20, you pay $20 for $1 of annual profit.",wh:"It's the most used valuation metric. High P/E means growth expected. Low P/E = value or slow growth.",f:'Stock Price ÷ Earnings Per Share',g:"15–30x for established companies. Growth stocks 40–80x is normal. Under 15x may be a value opportunity.",r:"Over 100x requires perfect execution for years. P/E of negative = company losing money."},
+  'EPS':{t:'Earnings Per Share',sub:'Profit per share',w:"EPS shows how much profit a company makes divided by every share. Growing EPS = company getting more profitable.",wh:"Rising EPS is one of the clearest signals a business is actually getting better, not just bigger.",f:'Net Income ÷ Shares Outstanding',g:"Consistent EPS growth above 15% annually. Positive and rising quarter over quarter.",r:"Declining EPS while revenue grows = margins are being squeezed. Negative EPS = losses."},
+  'ROE':{t:'Return on Equity',sub:'Shareholder return efficiency',w:"ROE shows how much profit a company makes from every dollar shareholders invested. Higher = more efficient business.",wh:"Warren Buffett's favourite metric. High ROE companies compound investor wealth faster over time.",f:'Net Income ÷ Shareholders Equity × 100',g:"Above 15% is good. Above 25% is excellent. Berkshire Hathaway consistently earns 18–22%.",r:"Below 8% suggests the business isn't creating value. Negative = destroying shareholder value."},
+  'Revenue Growth':{t:'Revenue Growth',sub:'How fast the company is growing',w:"Revenue growth tells you if more customers are buying more things. It's the top-line measure of business momentum.",wh:"Growing revenue means the company's product is gaining market share and demand is expanding.",f:'(This Year Revenue − Last Year Revenue) ÷ Last Year Revenue × 100',g:"Above 20% is strong for established companies. 30-50%+ is exceptional and rare.",r:"Revenue growth below 5% suggests the market is saturated or the company is losing share."},
+  'Gross Margin':{t:'Gross Margin',sub:'Core business profitability',w:"Gross margin shows what percentage of revenue stays after paying for the product. Software companies can be 80%+.",wh:"High gross margins mean pricing power and efficient delivery. Low margins = commoditised business.",f:'(Revenue − Cost of Goods Sold) ÷ Revenue × 100',g:"Software: 70-85% is excellent. Retail: 30-50% is good. Logistics: 15-25% is normal.",r:"Declining gross margins signal pricing pressure or rising costs — a warning sign."},
+  'Free Cash Flow':{t:'Free Cash Flow',sub:'Real cash the business generates',w:"FCF is the actual cash left after running the business and investing in it. Companies can manipulate earnings — cash is much harder to fake.",wh:"The best measure of whether a company is truly creating value. Great businesses generate lots of FCF.",f:'Operating Cash Flow − Capital Expenditure',g:"FCF positive and growing is the gold standard. FCF margin above 15% of revenue is excellent.",r:"Negative FCF means the company spends more than it makes. Acceptable early stage, worrying later."},
+  'Debt/Equity':{t:'Debt to Equity Ratio',sub:'Financial leverage',w:"D/E shows how much of the company is funded by debt versus shareholder money. High debt = higher risk.",wh:"Companies with low debt survive recessions better and have more flexibility to invest in growth.",f:'Total Debt ÷ Total Shareholders Equity',g:"Under 0.5 is conservative and safe. 0.5–1.5 is moderate. Under 1.0 is generally healthy.",r:"Above 2.0 is risky. If business slows, high debt companies can go bankrupt. Avoid 3x+ except banks."},
+  'Market Cap':{t:'Market Capitalisation',sub:'Total company value',w:"Market cap is the total price to buy every single share. It's what the stock market thinks the whole company is worth.",wh:"Comparing market cap to revenue or profit tells you if the company is cheap or expensive.",f:'Stock Price × Total Shares Outstanding',g:"Mid-cap ($2B-$10B) often has best growth/risk balance. Look for market cap < 5x revenue for growth stocks.",r:"Market cap far above 20x revenue requires exceptional growth. Over 30x is speculative."},
+  'X-Ray Score':{t:'X-Ray Score',sub:'Overall company health 0-100',w:"X-Ray Score combines 6 factors: Business Quality, Growth, Financial Health, Valuation, Risk, and Management. It simplifies complex analysis into one number.",wh:"Instead of reading 100-page reports, the X-Ray score gives you an instant signal — is this company investment-grade?",f:'Weighted average of 6 factors (Business 20% + Growth 20% + Health 20% + Valuation 15% + Risk 15% + Mgmt 10%)',g:"80-100: Excellent. 65-79: Good. 50-64: Caution. Under 50: Avoid.",r:"No single score replaces research — always read the green and red flags. Score is a starting point, not a conclusion."}
+};
+
+// ─── STATE ────────────────────────────────────────────────────────────────────
+let activeReg='All', activeDet=null;
+let priceCache={};  // {id:{price,change,ts}}
+
+// ─── PAGE NAV ─────────────────────────────────────────────────────────────────
+function showPage(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.ni').forEach(x=>x.classList.remove('on'));
+  document.getElementById('page-'+p).classList.add('on');
+  const ni=document.getElementById('ni-'+p);
+  if(ni)ni.classList.add('on');
+  if(p==='analyse'){renderCards();}
+  if(p==='news'){autoLoadNews();}
+  window.scrollTo(0,0);
+}
+
+// ─── FILTER ──────────────────────────────────────────────────────────────────
+function filterRegion(el){
+  document.querySelectorAll('.fpill[data-reg]').forEach(x=>x.classList.remove('on'));
+  el.classList.add('on');
+  activeReg=el.dataset.reg;
+  renderCards();
+}
+
+// ─── RENDER CARDS ─────────────────────────────────────────────────────────────
+function renderCards(){
+  const q=(document.getElementById('srch').value||'').toLowerCase();
+  const sort=document.getElementById('sortSel').value;
+  const r=CURRENCIES[CUR]||CURRENCIES.USD;
+  let list=COS.filter(c=>{
+    if(activeReg!=='All'&&c.reg!==activeReg)return false;
+    if(q&&!c.n.toLowerCase().includes(q)&&!c.tk.toLowerCase().includes(q)&&!c.sec.toLowerCase().includes(q))return false;
+    return true;
+  });
+  if(sort==='score')list.sort((a,b)=>b.xsc-a.xsc);
+  else if(sort==='name')list.sort((a,b)=>a.n.localeCompare(b.n));
+  else if(sort==='pe')list.sort((a,b)=>(a._y.pe||9999)-(b._y.pe||9999));
+  else if(sort==='rev')list.sort((a,b)=>b._y.rg-a._y.rg);
+
+  const grid=document.getElementById('coGrid');
+  grid.innerHTML=list.map(c=>{
+    const pc=priceCache[c.id];
+    const priceUSD=pc?pc.price:c.pr;
+    const chgVal=pc?pc.change:c.chg;
+    const priceDisplay=fxPrice(priceUSD);
+    const chgCls=chgVal>=0?'tup':'tdn';
+    const chgTxt=(chgVal>=0?'+':'')+chgVal.toFixed(2)+'%';
+    const vCls=c.verdict==='buy'?'buy':c.verdict==='avoid'?'avoid':'hold';
+    const vLbl=c.verdict==='buy'?'BUY':c.verdict==='avoid'?'AVOID':'HOLD';
+    return `<div class="cocard" onclick="openDetail('${c.id}')">
+      <div class="coc">
+        <div class="cofl"><img src="https://logo.clearbit.com/${c.e}" style="width:30px;height:30px;border-radius:6px;object-fit:contain;background:#fff;padding:2px" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div style="display:none;font-family:'DM Mono',monospace;font-size:10px;font-weight:700;color:var(--g);letter-spacing:1px;width:30px;height:30px;align-items:center;justify-content:center;border-radius:6px;background:var(--bg3)">${c.tk.substring(0,4)}</div></div>
+        <div class="con">${c.n}</div>
+        <div class="cotk">${c.tk} · ${c.reg}</div>
+        <div class="copr">${priceDisplay}</div>
+        <div class="copc ${chgCls}">${chgTxt}</div>
+        <div class="xsc">
+          <div><div class="xscl">X-RAY</div><div class="xscn" style="color:${scoreColor(c.xsc)}">${c.xsc}</div></div>
+          <div class="xscb ${vCls}">${vLbl}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const total=list.length;
+  const buys=list.filter(x=>x.verdict==='buy').length;
+  const holds=list.filter(x=>x.verdict==='hold').length;
+  const avoids=list.filter(x=>x.verdict==='avoid').length;
+  const gems=list.filter(x=>x.tag==='gem').length;
+  document.getElementById('st-t').textContent=total;
+  document.getElementById('st-b').textContent=buys;
+  document.getElementById('st-h').textContent=holds;
+  document.getElementById('st-a').textContent=avoids;
+  document.getElementById('st-g').textContent=gems;
+}
+
+function scoreColor(s){return s>=80?'#00e676':s>=65?'#ffb300':'#ff4444';}
+
+// ─── DETAIL VIEW ─────────────────────────────────────────────────────────────
+function openDetail(id){
+  const c=COS.find(x=>x.id===id);
+  if(!c)return;
+  activeDet=c;
+  document.getElementById('listView').style.display='none';
+  document.getElementById('detView').classList.add('on');
+  document.getElementById('detView').style.display='block';
+  buildDetail(c);
+  window.scrollTo(0,56);
+}
+
+function goBack(){
+  document.getElementById('listView').style.display='';
+  document.getElementById('detView').classList.remove('on');
+  document.getElementById('detView').style.display='none';
+  activeDet=null;
+}
+
+
+// ─── DETAIL HELPERS ────────────────────────────────────────────────────────────
+let detPeriodType='annual'; // 'annual' | 'quarterly'
+let detPeriodIdx=3; // index into arrays (3=most recent of 4)
+const DET_YEAR_LABELS=['FY21','FY22','FY23','FY24'];
+const DET_Q_LABELS=['Q1','Q2','Q3','Q4'];
+
+function detGetPeriodLabel(){
+  if(detPeriodType==='annual') return DET_YEAR_LABELS[detPeriodIdx]||'FY24';
+  return DET_Q_LABELS[detPeriodIdx]||'Q4';
+}
+
+function detGetVal(arr){
+  if(!arr||!arr.length) return 'N/A';
+  const v=arr[detPeriodIdx];
+  if(v===undefined||v===null) return 'N/A';
+  return String(v);
+}
+
+function scoreColor(s){return s>=80?'#00e676':s>=65?'#ffb300':'#ff4444';}
+
+// ─── BUILD DETAIL (v3-style) ───────────────────────────────────────────────────
+function buildDetail(c){
+  const r=CURRENCIES[CUR]||CURRENCIES.USD;
+  const pc=priceCache[c.id];
+  const priceUSD=pc?pc.price:c.pr;
+  const chgVal=pc?pc.change:c.chg;
+  const priceDisplay=fxPrice(priceUSD);
+  const chgTxt=(chgVal>=0?'+':'')+chgVal.toFixed(2)+'%';
+  const chgCls=chgVal>=0?'tup':'tdn';
+  const sc=scoreColor(c.xsc);
+  const rc=c.verdict==='buy'?'var(--g)':c.verdict==='avoid'?'var(--r)':'var(--a)';
+  const recLbl=c.verdict==='buy'?'BUY':c.verdict==='avoid'?'AVOID':'HOLD';
+  const pl=detGetPeriodLabel();
+
+  // Build data arrays (annual and quarterly)
+  const rev_y=c._y.rev||[];
+  const eps_y=c._y.eps||[];
+  const ni_y=(c._y.ni||[]).map(v=>v===null?'N/A':fx(Math.abs(v)*1e6)+(v<0?' (Loss)':''));
+  const rev_q=(c._q&&c._q.rev)||[];
+  const ni_q=(c._q&&c._q.ni)||[];
+  const eps_q=(c._q&&c._q.eps)||[];
+
+  // Formatted arrays for display
+  const revArr_y=rev_y.map(v=>fx(v*1e6));
+  const revArr_q=rev_q.map(v=>fx(v*1e6));
+  const epsArr_y=eps_y.map(v=>v===null?'N/A':(v>=0?'+':'')+r.sym+(v*r.rate).toFixed(2));
+  const epsArr_q=eps_q.map(v=>v===null?'N/A':(v>=0?'+':'')+r.sym+(v*r.rate).toFixed(2));
+  const niArr_y=ni_y;
+  const niArr_q=ni_q.map(v=>v===null?'N/A':fx(v*1e6));
+
+  // Single-value metrics shown as current (repeated for table)
+  const pe_y=[null,null,null,c._y.pe].map(v=>v===null?'N/A':v+'x');
+  const pe_q=[null,null,null,c._y.pe].map(v=>v===null?'N/A':v+'x');
+  const de_y=[null,null,null,c._y.de].map(v=>v===null?'N/A':v+'x');
+  const roe_y=[null,null,null,c._y.roe].map(v=>v===null?'N/A':v+'%');
+  const gm_y=[null,null,null,c._y.gm].map(v=>v===null?'N/A':v+'%');
+  // Net margin estimate from ni/rev
+  const mg_y=rev_y.map((rv,i)=>{
+    const ni=(c._y.ni||[])[i];
+    if(!rv||ni===undefined||ni===null) return 'N/A';
+    return (ni/rv*100).toFixed(1)+'%';
+  });
+  const mg_q=rev_q.map((rv,i)=>{
+    const ni=(ni_q||[])[i];
+    if(!rv||ni===undefined||ni===null) return 'N/A';
+    return (ni/rv*100).toFixed(1)+'%';
+  });
+
+  const isAnnual=detPeriodType==='annual';
+  const curRevArr=isAnnual?revArr_y:revArr_q;
+  const curEpsArr=isAnnual?epsArr_y:epsArr_q;
+  const curNiArr=isAnnual?niArr_y:niArr_q;
+  const curPeArr=isAnnual?pe_y:pe_q;
+  const curDeArr=isAnnual?de_y:[null,null,null,c._y.de].map(v=>v===null?'N/A':v+'x');
+  const curRoeArr=isAnnual?roe_y:[null,null,null,c._y.roe].map(v=>v===null?'N/A':v+'%');
+  const curGmArr=isAnnual?gm_y:[null,null,null,c._y.gm].map(v=>v===null?'N/A':v+'%');
+  const curMgArr=isAnnual?mg_y:mg_q;
+  const labels=isAnnual?DET_YEAR_LABELS:DET_Q_LABELS;
+
+  const peV=detGetVal(curPeArr);
+  const epsV=detGetVal(curEpsArr);
+  const niV=detGetVal(curNiArr);
+  const deV=detGetVal(curDeArr);
+  const roeV=detGetVal(curRoeArr);
+  const gmV=detGetVal(curGmArr);
+  const mgV=detGetVal(curMgArr);
+  const revV=detGetVal(curRevArr);
+  const rgV=c._y.rg+'%';
+  const fcfV=c._y.fcf?fx(c._y.fcf*1e6):'N/A';
+  // Cash flow arrays — scale historical FCF by revenue ratio, quarterly by Q rev ratio
+  const latestRev=rev_y.length?rev_y[rev_y.length-1]:1;
+  const cfArr_y=rev_y.map(rv=>c._y.fcf&&latestRev?Math.round(c._y.fcf*rv/latestRev):null);
+  const cfoVal=c._y.cfo||c._y.fcf;
+  const latestQRev=rev_q.length?rev_q[rev_q.length-1]:1;
+  const cfArr_q=rev_q.map(rv=>cfoVal&&latestQRev?Math.round(cfoVal*rv/4/latestQRev*1.05):null);
+  const cfArr=isAnnual?cfArr_y:cfArr_q;
+  const cfRaw=cfArr[detPeriodIdx];
+  const cfV=cfRaw!==null&&cfRaw!==undefined?fx(cfRaw*1e6):'N/A';
+  const mcV=fx(c.mc*1e6);
+
+  // Debt display
+  const deNum=parseFloat(c._y.de)||0;
+  const debtHealthCls=deNum<0.3?'mbg':deNum<1?'mba':'mbr';
+  const debtHealthLbl=deNum<0.3?'✅ Debt-free/Low':deNum<1?'⚠ Moderate':'❌ High leverage';
+  const netCash=c._y.fcf&&c._y.fcf>0;
+  const debtMsg=deNum<0.3?
+    {icon:'✅',t:'Debt Health: Excellent',txt:'Very low or zero debt. Financially independent and can survive economic shocks comfortably.'}:
+    deNum<1?{icon:'',t:'Debt Health: Moderate',txt:'Manageable debt given earnings power. Watch for further increases, especially if growth slows.'}:
+    {icon:'❌',t:'Debt Health: Needs Monitoring',txt:'High leverage relative to equity. Interest coverage is key — earnings must stay strong to service debt comfortably.'};
+
+  // Revenue for bar chart max
+  const revNums=rev_y.filter(v=>v).map(v=>v);
+  const maxRev=Math.max(...revNums,1);
+
+  const det=document.getElementById('detCont');
+  det.innerHTML=`
+  <!-- COMPANY HEADER -->
+  <div class="dtop">
+    <div class="dtlogo"><img src="https://logo.clearbit.com/${c.e}" style="width:44px;height:44px;border-radius:10px;object-fit:contain;background:#fff;padding:2px" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div style="display:none;font-family:'DM Mono',monospace;font-size:11px;font-weight:700;color:var(--g);letter-spacing:1px;width:44px;height:44px;align-items:center;justify-content:center;border-radius:10px;background:var(--bg3)">${c.tk.substring(0,4)}</div></div>
+    <div>
+      <div class="dtnm">${c.n}</div>
+      <div class="dtsub">${c.tk} · ${c.reg} · ${c.sec}</div>
+    </div>
+    <div style="margin-left:auto;text-align:right">
+      <div class="dtprc" id="det-price-${c.id}">${priceDisplay}</div>
+      <div class="dtchg ${chgCls}" id="det-chg-${c.id}">${chgTxt}</div>
+      <div class="av-row">
+        <button class="av-refresh" onclick="refreshAV('${c.id}')">↻ Live</button>
+        <div class="av-status" id="av-st-${c.id}">Add key in Settings</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-right:4px">
+      <div style="font-size:13px;font-weight:700;color:${rc};margin-bottom:2px">${recLbl}</div>
+      <div style="font-size:9px;color:var(--mu);letter-spacing:.5px">SIGNAL</div>
+    </div>
+    <div class="dtcirc">
+      <div class="dtcn" style="color:${sc}">${c.xsc}</div>
+      <div class="dtcl">X·RAY</div>
+    </div>
+  </div>
+
+  <!-- PERIOD SELECTOR -->
+  <div class="period-bar">
+    <div class="period-lbl">VIEW</div>
+    <div class="ptybtns">
+      <button class="ptybtn ${detPeriodType==='annual'?'on':''}" id="ptA-${c.id}" onclick="setDetPeriodType('annual','${c.id}')">Annual (FY)</button>
+      <button class="ptybtn ${detPeriodType==='quarterly'?'on':''}" id="ptQ-${c.id}" onclick="setDetPeriodType('quarterly','${c.id}')">Quarterly</button>
+    </div>
+    <div class="period-type-lbl">PERIOD</div>
+    <div class="pbtns" id="detPeriodBtns-${c.id}">
+      ${labels.map((l,i)=>`<button class="pbtn2 ${i===detPeriodIdx?'on':''}" onclick="setDetPeriodIdx(${i},'${c.id}')">${l}</button>`).join('')}
+    </div>
+    <div class="period-indicator" id="detPeriodInd-${c.id}">Showing: ${pl}</div>
+  </div>
+
+  <!-- 4-QUADRANT METRICS GRID -->
+  <div class="xlayout">
+    <div class="quarters">
+      <!-- Q1: VALUATION & EARNINGS -->
+      <div class="q">
+        <div class="qt"><div class="qdot"></div>Q1 · VALUATION & EARNINGS</div>
+        <div class="mbox" onclick="openPanel('P/E','${c.id}')">
+          <div class="mbt"><div class="mbl">P/E RATIO</div><div class="mbadge ${parseFloat(peV)>80?'mbr':parseFloat(peV)>30?'mba':peV==='N/A'?'mbb':'mbg'}">${parseFloat(peV)>80?'High':parseFloat(peV)>30?'Moderate':peV==='N/A'?'N/A':'Fair'}</div></div>
+          <div class="mbv">${peV}</div><div class="mbs">Price paid per $1 earnings</div>
+        </div>
+        <div class="mbox" onclick="openPanel('EPS','${c.id}')">
+          <div class="mbt"><div class="mbl">EPS</div><div class="mbadge ${epsV.includes('-')||epsV==='N/A'?'mbr':'mbg'}">${epsV.includes('-')?'Loss':epsV==='N/A'?'N/A':'Positive'}</div></div>
+          <div class="mbv">${epsV}</div><div class="mbs">Earnings per share</div>
+        </div>
+        <div class="mbox" onclick="openPanel('Gross Margin','${c.id}')">
+          <div class="mbt"><div class="mbl">GROSS MARGIN</div><div class="mbadge ${parseFloat(gmV)>70?'mbg':parseFloat(gmV)>40?'mba':'mbr'}">${parseFloat(gmV)>70?'Excellent':parseFloat(gmV)>40?'Moderate':'Low'}</div></div>
+          <div class="mbv" style="color:${parseFloat(gmV)>70?'var(--g)':parseFloat(gmV)>40?'var(--a)':'var(--r)'}">${gmV}</div><div class="mbs">Revenue kept after COGS</div>
+        </div>
+      </div>
+
+      <!-- Q2: DEBT & FINANCIAL STRENGTH -->
+      <div class="q">
+        <div class="qt"><div class="qdot"></div>Q2 · DEBT & FINANCIAL STRENGTH</div>
+        <div class="mbox" onclick="openPanel('Debt/Equity','${c.id}')">
+          <div class="mbt"><div class="mbl">DEBT / EQUITY</div><div class="mbadge ${deNum>1.5?'mbr':deNum>0.5?'mba':'mbg'}">${deNum>1.5?'High':deNum>0.5?'Moderate':'Low'}</div></div>
+          <div class="mbv">${deV}</div><div class="mbs">Financial leverage</div>
+        </div>
+        <div class="mbox" onclick="openPanel('Free Cash Flow','${c.id}')">
+          <div class="mbt"><div class="mbl">FREE CASH FLOW</div><div class="mbadge ${cfArr[detPeriodIdx]&&cfArr[detPeriodIdx]>0?'mbg':cfArr[detPeriodIdx]===null?'mbb':'mbr'}">${cfArr[detPeriodIdx]&&cfArr[detPeriodIdx]>0?'Positive':cfArr[detPeriodIdx]===null?'N/A':'Negative'}</div></div>
+          <div class="mbv" style="font-size:13px">${cfV}</div><div class="mbs">Cash after all expenses · ${pl}</div>
+        </div>
+        <div class="mbox" onclick="openPanel('ROE','${c.id}')">
+          <div class="mbt"><div class="mbl">ROE</div><div class="mbadge ${c._y.roe<8?'mbr':c._y.roe>20?'mbg':'mba'}">${c._y.roe<8?'Low':c._y.roe>20?'Excellent':'Moderate'}</div></div>
+          <div class="mbv">${roeV}</div><div class="mbs">Return on equity</div>
+        </div>
+      </div>
+
+      <!-- CENTER PANEL -->
+      <div class="qcent">
+        <div class="cent">
+          <div class="clogo"><img src="https://logo.clearbit.com/${c.e}" style="width:36px;height:36px;border-radius:8px;object-fit:contain;background:#fff;padding:2px" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div style="display:none;font-family:'DM Mono',monospace;font-size:10px;font-weight:700;color:var(--g);letter-spacing:1px;width:36px;height:36px;align-items:center;justify-content:center;border-radius:8px;background:var(--bg3)">${c.tk.substring(0,4)}</div></div>
+          <div class="cnm">${c.n}</div>
+          <div class="csc" style="color:${sc}">${c.xsc}</div>
+          <div class="cscl">X·RAY SCORE</div>
+          <div class="cperiod" id="centPeriod-${c.id}">${pl}</div>
+        </div>
+        <div class="schbox">
+          <div class="schh">
+            <div class="schl">REVENUE TREND</div>
+            <div class="schp">${revV}</div>
+          </div>
+          <div class="schc"><canvas id="scCanvas-${c.id}"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Q3: GROWTH & REVENUE -->
+      <div class="q">
+        <div class="qt"><div class="qdot"></div>Q3 · GROWTH & REVENUE</div>
+        <div class="mbox" onclick="openPanel('Revenue Growth','${c.id}')">
+          <div class="mbt"><div class="mbl">REVENUE GROWTH</div><div class="mbadge ${c._y.rg>20?'mbg':c._y.rg>8?'mba':'mbr'}">${c._y.rg>20?'Strong':c._y.rg>8?'Moderate':'Slow'}</div></div>
+          <div class="mbv">${rgV}</div><div class="mbs">Year over year</div>
+        </div>
+        <div class="mbox" onclick="openPanel('Gross Margin','${c.id}')">
+          <div class="mbt"><div class="mbl">NET MARGIN</div><div class="mbadge ${mgV.includes('-')||mgV==='N/A'?'mbr':parseFloat(mgV)>10?'mbg':'mba'}">${mgV.includes('-')?'Loss':mgV==='N/A'?'N/A':parseFloat(mgV)>10?'Healthy':'Thin'}</div></div>
+          <div class="mbv">${mgV}</div><div class="mbs">Profit per revenue</div>
+        </div>
+        <div class="mbox" onclick="openPanel('Revenue Growth','${c.id}')">
+          <div class="mbt"><div class="mbl">TOTAL REVENUE</div><div class="mbadge mbb">${pl}</div></div>
+          <div class="mbv" style="font-size:13px">${revV}</div><div class="mbs">Period revenue (${r.label})</div>
+        </div>
+      </div>
+
+      <!-- Q4: MARKET & EFFICIENCY -->
+      <div class="q">
+        <div class="qt"><div class="qdot"></div>Q4 · MARKET & EFFICIENCY</div>
+        <div class="mbox" onclick="openPanel('Market Cap','${c.id}')">
+          <div class="mbt"><div class="mbl">MARKET CAP</div><div class="mbadge mbb">${c.reg}</div></div>
+          <div class="mbv" style="font-size:13px">${mcV}</div><div class="mbs">${c.tk} listed</div>
+        </div>
+        <div class="mbox" onclick="openPanel('X-Ray Score','${c.id}')">
+          <div class="mbt"><div class="mbl">X-RAY SCORE</div><div class="mbadge ${c.xsc>=80?'mbg':c.xsc>=65?'mba':'mbr'}">${c.xsc>=80?'Excellent':c.xsc>=65?'Good':'Caution'}</div></div>
+          <div class="mbv" style="color:${sc}">${c.xsc}/100</div><div class="mbs">Overall company health</div>
+        </div>
+        <div class="mbox" onclick="openPanel('EPS','${c.id}')">
+          <div class="mbt"><div class="mbl">NET INCOME</div><div class="mbadge ${niV.includes('Loss')||niV==='N/A'?'mbr':'mbg'}">${niV.includes('Loss')?'Loss':niV==='N/A'?'N/A':'Profit'}</div></div>
+          <div class="mbv" style="font-size:13px">${niV}</div><div class="mbs">Bottom-line profit</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="astrip">
+    <div class="as-lbl">ABOUT THE COMPANY</div>
+    <div class="ast">${c.vrd}</div>
+  </div>
+
+  <!-- DEBT DEEP DIVE -->
+  <div class="debt-section">
+    <div class="ds-header">
+      <div class="ds-title">DEBT ANALYSIS — ${pl}</div>
+    </div>
+    <div class="debt-grid">
+      <div class="dcard">
+        <div class="dc-lbl">DEBT / EQUITY</div>
+        <div class="dc-val">${c._y.de}x</div>
+        <div class="dc-badge ${deNum>1.5?'mbr':deNum>0.5?'mba':'mbg'}">${deNum<0.1?'Debt Free':deNum>1.5?'High leverage':deNum>0.5?'Moderate':'Low leverage'}</div>
+        <div class="dc-sub">Borrowed vs. owned</div>
+      </div>
+      <div class="dcard">
+        <div class="dc-lbl">FREE CASH FLOW</div>
+        <div class="dc-val" style="font-size:14px">${cfV}</div>
+        <div class="dc-badge ${cfRaw&&cfRaw>0?'mbg':cfRaw===null?'mbb':'mbr'}">${cfRaw&&cfRaw>0?'Cash generating':cfRaw===null?'N/A':'Cash burning'}</div>
+        <div class="dc-sub">${pl} · After capex</div>
+      </div>
+      <div class="dcard">
+        <div class="dc-lbl">ROE</div>
+        <div class="dc-val">${c._y.roe}%</div>
+        <div class="dc-badge ${c._y.roe<8?'mbr':c._y.roe>20?'mbg':'mba'}">${c._y.roe<8?'Low':c._y.roe>20?'Excellent':'Moderate'}</div>
+        <div class="dc-sub">Return on equity</div>
+      </div>
+      <div class="dcard">
+        <div class="dc-lbl">GROSS MARGIN</div>
+        <div class="dc-val">${c._y.gm}%</div>
+        <div class="dc-badge ${c._y.gm>70?'mbg':c._y.gm>40?'mba':'mbr'}">${c._y.gm>70?'Best-in-class':c._y.gm>40?'Decent':'Low'}</div>
+        <div class="dc-sub">Core profitability</div>
+      </div>
+    </div>
+    <div class="debt-bar-wrap">
+      <div class="dbw-title">REVENUE HISTORY (${r.label} MILLIONS)</div>
+      ${rev_y.map((v,i)=>{
+        const pct=maxRev>0?Math.round(v/maxRev*88):0;
+        const col=v>=maxRev*0.8?'#00e676':v>=maxRev*0.5?'#ffb300':'#448aff';
+        const isCur=i===3;
+        return `<div class="dbar-row" style="${isCur?'opacity:1':'opacity:0.65'}"><div class="dbar-lbl">${DET_YEAR_LABELS[i]}${isCur?' ← current':''}</div><div class="dbar-track"><div class="dbar-fill" style="width:${pct}%;background:${col}"></div></div><div class="dbar-val">${fx(v*1e6)}</div></div>`;
+      }).join('')}
+    </div>
+    <div class="debt-health">
+      <div style="font-family:'DM Mono',monospace;font-size:11px;font-weight:700;padding:4px 8px;border:1px solid var(--g);color:var(--g);flex-shrink:0">${debtMsg.icon}</div>
+      <div><div class="dh-title">${debtMsg.t}</div><div class="dh-txt">${debtMsg.txt}</div></div>
+    </div>
+  </div>
+
+  <!-- HISTORICAL CHARTS -->
+  <div class="dbot">
+    <div class="hist-tabs-row">
+      <div class="seclbl" style="margin-bottom:0">HISTORICAL PERFORMANCE</div>
+    </div>
+    <div class="hrow" style="margin-top:10px">
+      <div class="hcard"><div class="hct"><span>Revenue (${r.label})</span><span style="color:var(--g)">FY21→FY24</span></div><div class="hcc"><canvas id="hcR-${c.id}"></canvas></div></div>
+      <div class="hcard"><div class="hct"><span>EPS (${r.label})</span><span style="color:var(--a)">FY21→FY24</span></div><div class="hcc"><canvas id="hcE-${c.id}"></canvas></div></div>
+      <div class="hcard"><div class="hct"><span>Net Income (${r.label})</span><span style="color:var(--b)">FY21→FY24</span></div><div class="hcc"><canvas id="hcN-${c.id}"></canvas></div></div>
+    </div>
+
+    <!-- PERIOD COMPARISON TABLE -->
+    <div class="seclbl">PERIOD COMPARISON — ${isAnnual?'ALL YEARS':'QUARTERLY'}</div>
+    <div style="background:var(--bg3);border:1px solid var(--bd);border-radius:10px;overflow:hidden;margin-bottom:18px">
+      <table class="comp-table">
+        <thead><tr>
+          <th>METRIC</th>
+          ${labels.map((l,i)=>`<th><span class="period-tag ${i===detPeriodIdx?'ptg':'ptb'}">${l}</span></th>`).join('')}
+        </tr></thead>
+        <tbody>
+          <tr><td class="td-lbl">Revenue</td>${curRevArr.map((v,i)=>`<td class="${i===detPeriodIdx?'td-val':'td-neu'}">${v}</td>`).join('')}</tr>
+          <tr><td class="td-lbl">Net Income</td>${curNiArr.map((v,i)=>`<td class="${i===detPeriodIdx?'td-val':String(v).includes('Loss')?'td-dn':'td-up'}">${v}</td>`).join('')}</tr>
+          <tr><td class="td-lbl">EPS</td>${curEpsArr.map((v,i)=>`<td class="${i===detPeriodIdx?'td-val':String(v).includes('-')?'td-dn':'td-neu'}">${v}</td>`).join('')}</tr>
+          <tr><td class="td-lbl">Net Margin</td>${curMgArr.map((v,i)=>`<td class="${i===detPeriodIdx?'td-val':parseFloat(v)>10?'td-up':'td-neu'}">${v}</td>`).join('')}</tr>
+          <tr><td class="td-lbl">P/E Ratio</td>${curPeArr.map((v,i)=>`<td class="${i===detPeriodIdx?'td-val':'td-neu'}">${v}</td>`).join('')}</tr>
+          <tr><td class="td-lbl">Debt/Equity</td>${curDeArr.map((v,i)=>`<td class="${i===detPeriodIdx?'td-val':parseFloat(v)<0.5?'td-up':parseFloat(v)>1.5?'td-dn':'td-neu'}">${v}</td>`).join('')}</tr>
+          <tr><td class="td-lbl">ROE</td>${curRoeArr.map((v,i)=>`<td class="${i===detPeriodIdx?'td-val':parseFloat(v)>20?'td-up':'td-neu'}">${v}</td>`).join('')}</tr>
+          <tr><td class="td-lbl">Gross Margin</td>${curGmArr.map((v,i)=>`<td class="${i===detPeriodIdx?'td-val':parseFloat(v)>70?'td-up':'td-neu'}">${v}</td>`).join('')}</tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- FLAGS with clickable chips -->
+    <div class="seclbl">FLAGS</div>
+    <div class="fgrid2">
+      <div class="fblock fbg">
+        <div class="fbl">✅ GREEN FLAGS <span style="font-size:9px;color:var(--mu);font-weight:400;margin-left:4px">tap to explain</span></div>
+        ${c.gf.map((f,i)=>`
+        <div class="fchip fchip-g" onclick="toggleFchip(this)">
+          <div class="fchip-t"><span class="fchip-arr">▶</span>${f}</div>
+          <div class="fchip-exp">${c.gfe&&c.gfe[i]?c.gfe[i]:f}</div>
+        </div>`).join('')}
+      </div>
+      <div class="fblock fbr-block">
+        <div class="fbl">RED FLAGS <span style="font-size:9px;color:var(--mu);font-weight:400;margin-left:4px">tap to explain</span></div>
+        ${c.rf.map((f,i)=>`
+        <div class="fchip fchip-r" onclick="toggleFchip(this)">
+          <div class="fchip-t"><span class="fchip-arr">▶</span>${f}</div>
+          <div class="fchip-exp">${c.rfe&&c.rfe[i]?c.rfe[i]:f}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+
+    <!-- VERDICT -->
+    <div class="vcard">
+      <div class="vcl">✅ VERDICT — ${recLbl}</div>
+      <div class="vct">${c.vrd}</div>
+    </div>
+
+    <!-- X-RAY SCORECARD -->
+    <div class="seclbl">X·RAY SCORECARD</div>
+    <div class="pgrid">
+      <div class="pg"><div class="pgl">PRICE</div><div class="pgv pva">${priceDisplay}</div></div>
+      <div class="pg"><div class="pgl">X-RAY</div><div class="pgv" style="color:${sc}">${c.xsc}/100</div></div>
+      <div class="pg"><div class="pgl">SIGNAL</div><div class="pgv" style="color:${rc}">${recLbl}</div></div>
+      <div class="pg"><div class="pgl">REV GROWTH</div><div class="pgv" style="color:${c._y.rg>20?'var(--g)':c._y.rg>8?'var(--a)':'var(--r)'}">${rgV}</div></div>
+      <div class="pg"><div class="pgl">REGION</div><div class="pgv" style="color:var(--b);font-size:10px">${c.reg}</div></div>
+    </div>
+    <div class="sc-bar-grid">
+      ${[['Business Quality',c.xsc>=80?85:c.xsc>=65?70:55],['Revenue Growth',Math.min(100,c._y.rg*2)],['Financial Health',Math.max(0,100-c._y.de*30)],['Valuation',c._y.pe&&c._y.pe<30?80:c._y.pe&&c._y.pe<80?55:40],['Risk Profile',c.tag==='gem'?75:c.tag==='value'?80:60],['Management',c.xsc]].map(([k,v])=>{const col=v>=75?'var(--g)':v>=55?'var(--a)':'var(--r)';return`<div style="background:var(--bg3);border-radius:8px;padding:9px 11px"><div style="font-size:8px;color:var(--mu);font-weight:600;letter-spacing:.8px;text-transform:uppercase;margin-bottom:5px">${k}</div><div style="display:flex;align-items:center;gap:7px"><div style="flex:1;height:5px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden"><div style="width:${Math.round(v)}%;height:100%;border-radius:3px;background:${col}"></div></div><div style="font-size:10px;font-family:'DM Mono',monospace;color:var(--mu)">${Math.round(v)}</div></div></div>`;}).join('')}
+    </div>
+
+    <button onclick="askAI('Tell me about ${c.n}')" style="width:100%;padding:12px;background:var(--g);border:none;border-radius:10px;font-family:'Instrument Sans',sans-serif;font-size:13px;font-weight:600;color:#001a0a;cursor:pointer;margin-top:4px;margin-bottom:20px">Ask AI anything about ${c.n} ↗</button>
+  </div>`;
+
+  // Build charts
+  setTimeout(()=>{buildDetCharts(c,r);},100);
+  // AV
+  const avKey=localStorage.getItem('xray_av_key');
+  if(avKey&&c.avTk) loadAVPrice(c.id,c.avTk,avKey);
+}
+
+function buildDetCharts(c,r){
+  const rev_y=c._y.rev||[];
+  const eps_y=c._y.eps||[];
+  const ni_y=c._y.ni||[];
+
+  function mkChart(canvasId,labels,data,color,type){
+    const ctx=document.getElementById(canvasId);
+    if(!ctx)return;
+    if(ctx._ci)ctx._ci.destroy();
+    const vals=data.map(v=>v===null||v===undefined?null:Math.round(v*r.rate*100)/100);
+    ctx._ci=new Chart(ctx,{
+      type:type||'bar',
+      data:{labels,datasets:[{data:vals,backgroundColor:color+'33',borderColor:color,borderWidth:2,borderRadius:4,tension:.4,fill:true,pointRadius:2,pointBackgroundColor:color}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:d=>r.sym+(d.raw||0).toLocaleString()}}},scales:{x:{grid:{color:'rgba(255,255,255,.03)'},ticks:{color:'rgba(255,255,255,.35)',font:{size:9}}},y:{grid:{color:'rgba(255,255,255,.03)'},ticks:{color:'rgba(255,255,255,.35)',font:{size:9},callback:v=>{const av=Math.abs(v);if(av>=1e9)return r.sym+(v/1e9).toFixed(1)+'B';if(av>=1e6)return r.sym+(v/1e6).toFixed(0)+'M';if(av>=1e3)return r.sym+(v/1e3).toFixed(0)+'K';return r.sym+v.toFixed(0);}}}}}
+    });
+  }
+  const yLabels=['FY21','FY22','FY23','FY24'];
+  mkChart('hcR-'+c.id,yLabels,rev_y.map(v=>v*1e6),'#00e676','bar');
+  mkChart('hcE-'+c.id,yLabels,eps_y,'#ffb300','line');
+  mkChart('hcN-'+c.id,yLabels,ni_y.map(v=>v===null?null:v*1e6),'#448aff','bar');
+  // Mini revenue chart in center
+  const scCtx=document.getElementById('scCanvas-'+c.id);
+  if(scCtx){
+    if(scCtx._ci)scCtx._ci.destroy();
+    const vals=rev_y.map(v=>v*1e6*r.rate);
+    scCtx._ci=new Chart(scCtx,{
+      type:'line',
+      data:{labels:yLabels,datasets:[{data:vals,borderColor:'#00e676',borderWidth:2,fill:true,backgroundColor:'rgba(0,230,118,.08)',tension:.4,pointRadius:2,pointBackgroundColor:'#00e676'}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{display:false},y:{display:false}}}
+    });
+  }
+}
+
+function setDetPeriodType(type,cid){
+  detPeriodType=type;
+  detPeriodIdx=type==='annual'?3:3;
+  const c=COS.find(x=>x.id===cid);
+  if(c)buildDetail(c);
+}
+
+function setDetPeriodIdx(idx,cid){
+  detPeriodIdx=idx;
+  const c=COS.find(x=>x.id===cid);
+  if(c)buildDetail(c);
+}
+
+// ─── FLAG CHIPS ────────────────────────────────────────────────────────────────
+function toggleFchip(el){
+  const exp=el.querySelector('.fchip-exp');
+  const isOpen=el.classList.contains('open');
+  el.closest('.fblock').querySelectorAll('.fchip').forEach(ch=>{
+    ch.classList.remove('open');
+    ch.querySelector('.fchip-exp').style.display='none';
+  });
+  if(!isOpen){
+    el.classList.add('open');
+    exp.style.display='block';
+    setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'nearest'}),60);
+  }
+}
+
+
+// ─── METRIC PANEL ─────────────────────────────────────────────────────────────
+function openPanel(metric,cid){
+  const d=MET[metric];
+  if(!d)return;
+  const c=COS.find(x=>x.id===cid)||{};
+  const r=CURRENCIES[CUR]||CURRENCIES.USD;
+  const isAnn=detPeriodType==='annual';
+  // build current value for the metric
+  const valMap={
+    'P/E': c._y&&c._y.pe?''+c._y.pe+'x':'–',
+    'EPS': c._y&&c._y.eps!=null?r.s+c._y.eps:'–',
+    'Gross Margin': c._y&&c._y.gm!=null?c._y.gm+'%':'–',
+    'Debt/Equity': c._y&&c._y.de!=null?''+c._y.de:'–',
+    'Free Cash Flow': c._y&&c._y.fcf!=null?fx(c._y.fcf*1e6):'–',
+    'ROE': c._y&&c._y.roe!=null?c._y.roe+'%':'–',
+    'Revenue Growth': c._y&&c._y.rg!=null?c._y.rg+'%':'–',
+    'Market Cap': c.mc?fx(c.mc*1e9):'–',
+    'X-Ray Score': c.xsc||'–'
+  };
+  const v=valMap[metric]||'–';
+  // build trend bars for revenue, cash flow, or other array metrics
+  let yrH='';
+  if(metric==='Revenue Growth'||metric==='Free Cash Flow'){
+    const isCF=metric==='Free Cash Flow';
+    const col=isCF?'#448aff':'#00e676';
+    let trendArr=[], labels=[], trendLabel='';
+    if(isAnn){
+      const rev_y=c._y&&c._y.rev?c._y.rev:[];
+      labels=DET_YEAR_LABELS.slice(-rev_y.length);
+      if(isCF){
+        // estimate annual FCF history scaled by revenue, same as buildDetail
+        const latestRev=rev_y[rev_y.length-1]||1;
+        trendArr=rev_y.map(rv=>c._y.fcf!=null?Math.round(c._y.fcf*rv/latestRev):null);
+        trendLabel='CASH FLOW TREND ('+labels.length+' YEARS)';
+      } else {
+        trendArr=rev_y;
+        trendLabel='REVENUE TREND ('+labels.length+' YEARS)';
+      }
+    } else {
+      const rev_q=c._q&&c._q.rev?c._q.rev:[];
+      labels=DET_Q_LABELS.slice(-rev_q.length);
+      if(isCF){
+        const latestQRev=rev_q[rev_q.length-1]||1;
+        const cfoVal=c._y&&c._y.cfo?c._y.cfo:c._y&&c._y.fcf?c._y.fcf:null;
+        trendArr=rev_q.map(rv=>cfoVal!=null?Math.round(cfoVal*rv/4/latestQRev*1.05):null);
+        trendLabel='CASH FLOW TREND (4 QUARTERS)';
+      } else {
+        trendArr=rev_q;
+        trendLabel='REVENUE TREND (4 QUARTERS)';
+      }
+    }
+    if(trendArr.length){
+      const mx=Math.max(...trendArr.map(x=>Math.abs(x)||0),1);
+      yrH='<div class="dvd"></div><div class="sps">'+trendLabel+'</div>'+
+        labels.map((lbl,i)=>{
+          const val=trendArr[i];
+          const disp=val!=null?fx(val*1e6):'N/A';
+          const w=val!=null?Math.round(Math.abs(val)/mx*90):0;
+          return '<div class="yrb"><div class="yrl">'+lbl+'</div><div class="yrtr"><div class="yrfi" style="width:'+w+'%;background:'+col+'"></div></div><div class="yrn">'+disp+'</div></div>';
+        }).join('');
+    }
+  }
+  document.getElementById('spcont').innerHTML=
+    '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:5px">'+
+      '<div class="spe">METRIC EXPLAINED — '+detGetPeriodLabel()+'</div>'+
+      '<button class="spc" onclick="closePanel()">✕</button>'+
+    '</div>'+
+    '<div class="spt">'+d.t+'</div>'+
+    '<div class="spvr"><div class="spv">'+v+'</div><span class="mbadge mbg" style="font-size:10px">'+c.n+'</span></div>'+
+    '<div class="dvd"></div>'+
+    '<div class="sps">WHAT IS IT?</div><div class="sptx">'+d.w+'</div>'+
+    '<div class="dvd"></div>'+
+    '<div class="sps">WHY IT MATTERS</div><div class="sptx">'+d.wh+'</div>'+
+    '<div class="spfm"><div class="spfl">FORMULA</div>'+d.f+'</div>'+
+    yrH+
+    '<div class="spgb">'+
+      '<div class="spgc"><div class="spgl">+ GOOD SIGN</div><div class="spdt">'+d.g+'</div></div>'+
+      '<div class="sprc"><div class="sprl">! RED FLAG</div><div class="spdt">'+d.r+'</div></div>'+
+    '</div>'+
+    '<button class="spask" onclick="askAI(\'Tell me about \'+(metric)+\' for \'+(c.n||\'\')+\'\')">Ask AI about this metric →</button>';
+  document.getElementById('povl').classList.add('on');
+  document.getElementById('spanel').classList.add('on');
+}
+
+function closePanel(){
+  document.getElementById('povl').classList.remove('on');
+  document.getElementById('spanel').classList.remove('on');
+}
+
+// ─── TICKER ───────────────────────────────────────────────────────────────────
+function buildTickerHTML(){
+  const r=CURRENCIES[CUR]||CURRENCIES.USD;
+  const items=COS.map(c=>{
+    const pc=priceCache[c.id];
+    const chg=pc?pc.change:c.chg;
+    const pr=fxPrice(pc?pc.price:c.pr);
+    const cls=chg>=0?'tup':'tdn';
+    return `<div class="tick"><span style="color:var(--tx);font-size:11px;font-weight:600">${c.tk}</span><span class="sbn" style="font-size:11px;margin-left:6px">${pr}</span><span class="${cls}">${chg>=0?'+':''}${chg.toFixed(2)}%</span></div>`;
+  });
+  const doubled=items.concat(items);
+  document.getElementById('tickerIn').innerHTML=doubled.join('');
+}
+
+// ─── ALPHA VANTAGE ────────────────────────────────────────────────────────────
+async function loadAVPrice(id,symbol,key){
+  const cacheKey='xray_av_'+id;
+  const cached=localStorage.getItem(cacheKey);
+  if(cached){
+    const p=JSON.parse(cached);
+    if(Date.now()-p.ts<3600000){
+      priceCache[id]={price:p.price,change:p.change,ts:p.ts};
+      updatePriceUI(id,p.price,p.change);
+      return;
+    }
+  }
+  try{
+    const url=`https://www.alphavantage.co/query?function=GLOBAL_QUOTE&symbol=${encodeURIComponent(symbol)}&apikey=${key}`;
+    const res=await fetch(url);
+    const data=await res.json();
+    const q=data['Global Quote'];
+    if(q&&q['05. price']){
+      const price=parseFloat(q['05. price']);
+      const change=parseFloat(q['10. change percent'].replace('%',''));
+      const obj={price,change,ts:Date.now()};
+      localStorage.setItem(cacheKey,JSON.stringify(obj));
+      priceCache[id]=obj;
+      updatePriceUI(id,price,change);
+    }
+  }catch(e){console.log('AV error',e);}
+}
+
+function updatePriceUI(id,price,change){
+  const r=CURRENCIES[CUR]||CURRENCIES.USD;
+  const priceD=fxPrice(price);
+  const chgTxt=(change>=0?'+':'')+change.toFixed(2)+'%';
+  const chgCls=change>=0?'tup':'tdn';
+  // update card if visible
+  const cards=document.querySelectorAll('.cocard');
+  cards.forEach(card=>{
+    if(card.onclick&&card.getAttribute('onclick')&&card.getAttribute('onclick').includes(id)){
+      const prEl=card.querySelector('.copr');if(prEl)prEl.textContent=priceD;
+      const pcEl=card.querySelector('.copc');if(pcEl){pcEl.textContent=chgTxt;pcEl.className='copc '+chgCls;}
+    }
+  });
+  // update detail
+  const det=document.getElementById('detCont');
+  if(det&&activeDet&&activeDet.id===id){
+    const dpEl=det.querySelector('.det-price');if(dpEl)dpEl.textContent=priceD;
+    const dcEl=det.querySelector('.det-chg');if(dcEl){dcEl.textContent=chgTxt;dcEl.className='det-chg '+chgCls;}
+    const stEl=document.getElementById('av-st-'+id);if(stEl)stEl.textContent='Live · AV';
+  }
+  buildTickerHTML();
+}
+
+async function refreshAV(id){
+  const key=localStorage.getItem('xray_av_key');
+  if(!key){alert('Please add your Alpha Vantage API key in Settings first!');showPage('settings');return;}
+  const c=COS.find(x=>x.id===id);
+  if(!c)return;
+  // Clear cache to force refresh
+  localStorage.removeItem('xray_av_'+id);
+  const stEl=document.getElementById('av-st-'+id);
+  if(stEl)stEl.textContent='Loading…';
+  await loadAVPrice(id,c.avTk,key);
+}
+
+async function testAVKey(){
+  const key=document.getElementById('avKeyInp').value||localStorage.getItem('xray_av_key');
+  const st=document.getElementById('av-test-status');
+  if(!key){st.textContent='Enter a key first';return;}
+  st.textContent='Testing…';
+  localStorage.setItem('xray_av_key',key);
+  try{
+    const res=await fetch(`https://www.alphavantage.co/query?function=GLOBAL_QUOTE&symbol=AAPL&apikey=${key}`);
+    const d=await res.json();
+    if(d['Global Quote']&&d['Global Quote']['05. price']){
+      st.style.color='var(--g)';st.textContent='✓ Key works! AAPL: $'+parseFloat(d['Global Quote']['05. price']).toFixed(2);
+    }else if(d['Note']){
+      st.style.color='var(--a)';st.textContent='Rate limited (25/day reached). Try tomorrow.';
+    }else{
+      st.style.color='var(--r)';st.textContent='Invalid key. Check at alphavantage.co';
+    }
+  }catch(e){st.style.color='var(--r)';st.textContent='Network error. Check connection.';}
+}
+
+// ─── NEWS ─────────────────────────────────────────────────────────────────────
+const NEWS_QUERIES=COS.map(c=>c.n);
+
+const NEWS_CACHE_KEY='xray_news_v2';
+const NEWS_TTL=24*60*60*1000; // 24 hours
+
+function autoLoadNews(){
+  const key=localStorage.getItem('xray_av_key');
+  const warn=document.getElementById('newsKeyWarn');
+  if(!key){if(warn)warn.style.display='block';document.getElementById('newsGrid').innerHTML='<div class="empty-state">Add your Alpha Vantage key in Settings to load news.</div>';return;}
+  if(warn)warn.style.display='none';
+  // Rebuild filter pills
+  const filterDiv=document.getElementById('newsFilter');
+  filterDiv.innerHTML='<span class="fpill on" data-co="All" onclick="filterNewsActive(this)">All Companies</span>'+
+    COS.map(c=>'<span class="fpill" data-co="'+c.id+'" onclick="filterNewsActive(this)">'+c.n+'</span>').join('');
+  // Try cache first
+  try{
+    const cached=JSON.parse(localStorage.getItem(NEWS_CACHE_KEY)||'null');
+    if(cached&&cached.articles&&cached.articles.length&&(Date.now()-cached.ts)<NEWS_TTL){
+      window._newsArticles=cached.articles;
+      renderNews(cached.articles);
+      updateNewsTs(cached.ts);
+      return;
+    }
+  }catch(e){}
+  loadNews(false);
+}
+
+async function loadNews(forceRefresh){
+  const key=localStorage.getItem('xray_av_key');
+  const warn=document.getElementById('newsKeyWarn');
+  if(!key){if(warn)warn.style.display='block';return;}
+  if(warn)warn.style.display='none';
+  const grid=document.getElementById('newsGrid');
+  grid.innerHTML='<div class="empty-state">Loading latest news…</div>';
+  // Rebuild filter pills
+  const filterDiv=document.getElementById('newsFilter');
+  filterDiv.innerHTML='<span class="fpill on" data-co="All" onclick="filterNewsActive(this)">All Companies</span>'+
+    COS.map(c=>'<span class="fpill" data-co="'+c.id+'" onclick="filterNewsActive(this)">'+c.n+'</span>').join('');
+  // Batch US tickers (AV news works best with US tickers)
+  const tickers=COS.map(c=>c.tk.split('.')[0]); // strip exchange suffix
+  const batches=[];
+  for(let i=0;i<tickers.length;i+=8)batches.push(tickers.slice(i,i+8));
+  let allArticles=[];
+  for(const batch of batches){
+    try{
+      const url='https://www.alphavantage.co/query?function=NEWS_SENTIMENT&tickers='+batch.join(',')+'&apikey='+key+'&limit=50&sort=LATEST';
+      const res=await fetch(url);
+      const data=await res.json();
+      if(data.feed&&data.feed.length){
+        const tagged=data.feed.map(a=>{
+          const ts=a.ticker_sentiment&&a.ticker_sentiment.find(t=>COS.some(c=>c.tk.startsWith(t.ticker)));
+          const co=ts?COS.find(c=>c.tk.startsWith(ts.ticker)):null;
+          return Object.assign({},a,{_co:co,_sent:ts?ts.ticker_sentiment_label:null});
+        });
+        allArticles=[...allArticles,...tagged];
+      }
+      await new Promise(r=>setTimeout(r,600)); // respect 5 req/min rate limit
+    }catch(e){}
+  }
+  // Deduplicate & sort by date
+  const seen=new Set();
+  allArticles=allArticles.filter(a=>{if(seen.has(a.url))return false;seen.add(a.url);return true;});
+  allArticles.sort((a,b)=>(b.time_published||'').localeCompare(a.time_published||''));
+  // Cache for 24 hours
+  try{localStorage.setItem(NEWS_CACHE_KEY,JSON.stringify({ts:Date.now(),articles:allArticles}));}catch(e){}
+  window._newsArticles=allArticles;
+  renderNews(allArticles);
+  updateNewsTs(Date.now());
+}
+
+function updateNewsTs(ts){
+  const el=document.getElementById('newsTs');
+  if(!el)return;
+  const mins=Math.round((Date.now()-ts)/60000);
+  if(mins<2)el.textContent='Updated just now';
+  else if(mins<60)el.textContent='Updated '+mins+'m ago';
+  else el.textContent='Updated '+Math.round(mins/60)+'h ago';
+}
+
+function renderNews(articles){
+  const grid=document.getElementById('newsGrid');
+  if(!articles||!articles.length){grid.innerHTML='<div class="empty-state">No news found. Try refreshing or check your Alpha Vantage key in Settings.</div>';return;}
+  const sentCol={'Bullish':'#00e676','Somewhat-Bullish':'#69f0ae','Bearish':'#ff4444','Somewhat-Bearish':'#ff8a80','Neutral':'var(--mu)'};
+  grid.innerHTML=articles.slice(0,50).map(a=>{
+    const src=a.source||'News';
+    const coTag=a._co?(' · '+a._co.n):'';
+    const sentTag=a._sent?('<span style="color:'+( sentCol[a._sent]||'var(--mu)')+';font-size:9px;margin-left:6px">'+a._sent+'</span>'):'';
+    const dt=a.time_published?a.time_published.slice(0,4)+'-'+a.time_published.slice(4,6)+'-'+a.time_published.slice(6,8):'';
+    const dateDisp=dt?new Date(dt).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'';
+    const safeUrl=encodeURI(a.url||'');
+    return '<div class="ncard" onclick="window.open(\''+safeUrl+'\',\'_blank\')">'+
+      (a.banner_image?'<img class="ncard-img" src="'+a.banner_image+'" onerror="this.style.display=\'none\'" loading="lazy">':'')+
+      '<div class="ncard-body">'+
+        '<div class="ncard-src">'+src+coTag+sentTag+'</div>'+
+        '<div class="ncard-ttl">'+(a.title||'Untitled')+'</div>'+
+        '<div class="ncard-d">'+dateDisp+'</div>'+
+      '</div></div>';
+  }).join('');
+}
+
+function filterNewsActive(el){
+  document.querySelectorAll('#newsFilter .fpill').forEach(x=>x.classList.remove('on'));
+  el.classList.add('on');
+  const co=el.dataset.co;
+  const articles=window._newsArticles||[];
+  if(co==='All')renderNews(articles);
+  else renderNews(articles.filter(a=>a._co&&a._co.id===co));
+}
+
+// ─── AI ───────────────────────────────────────────────────────────────────────
+const AI_KB={
+  'p/e':()=>`P/E ratio (Price to Earnings) tells you how many years of profits you're paying for. P/E of 30 means you pay $30 for $1 of annual profit. Growth companies often trade at 50-100x because investors expect profits to grow a lot. Value companies trade at 10-20x. Very high P/E (100x+) is risky — requires perfect execution.`,
+  'eps':()=>`EPS (Earnings Per Share) is how much profit a company makes per share. If a company earns $1B with 500M shares, EPS = $2. Rising EPS is a great sign — the company is becoming more profitable. Declining EPS while revenue grows = warning sign, margins are being squeezed.`,
+  'roe':()=>`ROE (Return on Equity) shows how efficiently a company uses shareholder money. ROE of 20% means the company earns $20 for every $100 invested. Warren Buffett loves companies with consistent ROE above 15%. Berkshire Hathaway has averaged 18-22% ROE for decades.`,
+  'revenue':()=>`Revenue growth shows if the company is getting bigger. 20%+ is strong, 30%+ is exceptional. Consistency matters more than one big year. If revenue grows but profits don't, that's a warning — the company may be growing but not profitably.`,
+  'score':()=>`The X-Ray Score combines 6 factors: Business Quality (20%), Revenue Growth (20%), Financial Health (20%), Valuation (15%), Risk (15%), Management (10%). Score 80-100 = excellent investment grade. 65-79 = good. 50-64 = caution. Under 50 = avoid unless you know the specific story well.`,
+  'hidden gem':()=>{const gems=COS.filter(c=>c.tag==='gem');return `Currently I see ${gems.length} Hidden Gems on X-Ray: ${gems.map(c=>`${c.n} (Score: ${c.xsc}, ${c.verdict.toUpperCase()})`).join(', ')}. Hidden gems are mid-size companies with strong fundamentals but low public awareness. They have real cash flow and proven products — the kind that can multiply investor money before everyone finds them.`;},
+  'debt':()=>`Good debt is when a company borrows at 5% to invest in projects earning 15%+ returns. Bad debt is when a company borrows just to survive or pay dividends it can't afford. D/E under 0.5 is conservative. Under 1.5 is generally fine. Above 3x is risky — one bad year can cause serious problems.`,
+  'buy':()=>{const buys=COS.filter(c=>c.verdict==='buy');return `There are currently ${buys.length} BUY signals on X-Ray: ${buys.map(c=>`${c.n} (Score: ${c.xsc})`).join(', ')}. Remember: these are educational signals, not financial advice. Always do your own research!`;},
+  'fcf':()=>`Free Cash Flow is the most honest measure of company health. It's cash left after running the business and investing in it. Companies can manipulate accounting profits — cash is much harder to fake. FCF positive and growing = excellent sign. Negative FCF for years = be careful.`,
+  'gross margin':()=>`Gross margin shows profitability before operating costs. Software companies: 70-85% is normal. Retail: 30-50%. Logistics: 15-25%. High gross margins give companies flexibility to invest in sales, R&D, and still be profitable. Low gross margins mean you need huge volume just to survive.`
+};
+
+function toggleAI(){
+  document.getElementById('aiPanel').classList.toggle('on');
+}
+
+function askAI(q){
+  document.getElementById('aiInp').value=q;
+  sendAI();
+}
+
+function sendAI(){
+  const inp=document.getElementById('aiInp');
+  const q=inp.value.trim();
+  if(!q)return;
+  addMsg(q,'usr');
+  inp.value='';
+  setTimeout(()=>{
+    const resp=getAIResp(q);
+    addMsg(resp,'bot');
+  },400);
+}
+
+function addMsg(txt,cls){
+  const msgs=document.getElementById('aiMsgs');
+  const d=document.createElement('div');
+  d.className='ai-msg '+cls;
+  d.textContent=txt;
+  msgs.appendChild(d);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+function getAIResp(q){
+  const ql=q.toLowerCase();
+  for(const [kw,fn] of Object.entries(AI_KB)){
+    if(ql.includes(kw))return fn();
+  }
+  // Company lookup
+  const co=COS.find(c=>ql.includes(c.n.toLowerCase())||ql.includes(c.id.toLowerCase())||ql.includes(c.tk.toLowerCase()));
+  if(co)return `${co.e} ${co.n} (${co.tk}): X-Ray Score ${co.xsc}/100 — ${co.verdict.toUpperCase()}. Revenue grew ${co._y.rg}% with ${co._y.gm}% gross margins. ${co.vrd}`;
+  
+  if(ql.includes('best')||ql.includes('top')){
+    const top=COS.sort((a,b)=>b.xsc-a.xsc).slice(0,3);
+    return `Top 3 X-Ray scores right now: ${top.map(c=>`${c.n} (${c.xsc})`).join(', ')}. Remember these scores change as new data arrives. Always read the full analysis before investing!`;
+  }
+  return `Great question! X-Ray covers ${COS.length} global mid-range companies from USA, Europe, India, and Latin America. Ask me about any company by name (like "Tell me about Zomato"), any metric (like "What is ROE?"), or ask for "hidden gems" or "buy signals". I explain everything in plain English!`;
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+(function init(){
+  // Restore currency
+  const savedCur=localStorage.getItem('xray_currency');
+  if(savedCur&&CURRENCIES[savedCur]){
+    CUR=savedCur;
+    document.getElementById('currSel').value=savedCur;
+    const cs=document.getElementById('currSet');if(cs)cs.value=savedCur;
+  }
+  // Restore AV key
+  const avKey=localStorage.getItem('xray_av_key');
+  if(avKey){
+    const avInp=document.getElementById('avKeyInp');if(avInp)avInp.value=avKey;
+  }
+  buildTickerHTML();
+})();
+</script>
+</body>
+</html>
